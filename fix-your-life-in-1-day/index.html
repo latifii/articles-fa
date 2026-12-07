@@ -469,6 +469,31 @@
       unicode-bidi: isolate;
       display: inline-block;
     }
+
+    @media print {
+      .topbar {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 14pt;
+      }
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      article {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        background: #ffffff !important;
+      }
+      figure, blockquote, .game-card, .reminder-list li {
+        break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body>
@@ -479,6 +504,7 @@
         <a class="btn" href="../">مقالات</a>
         <a class="btn" href="#toc">فهرست</a>
         <a class="btn" href="https://x.com/thedankoe/status/2010751592346030461" target="_blank" rel="noopener">نسخه اصلی</a>
+        <button class="btn" type="button" onclick="window.print()" aria-label="چاپ یا ذخیره PDF">🖨️ پرینت / PDF</button>
         <button class="btn" id="themeToggle" type="button" aria-label="تغییر حالت شب و روز">🌙 شب / روز</button>
       </div>
     </div>
