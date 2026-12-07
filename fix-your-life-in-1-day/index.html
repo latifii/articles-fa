@@ -123,12 +123,76 @@
     }
 
     @media (max-width: 680px) {
+      .topbar-inner {
+        padding: 8px 12px;
+        gap: 6px;
+        flex-wrap: nowrap;
+      }
+      .topbar-title {
+        display: none;
+      }
+      .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .topbar-actions::-webkit-scrollbar {
+        display: none;
+      }
+      .btn {
+        font-size: 12px;
+        padding: 5px 10px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .container {
+        margin: 14px auto 48px;
+        padding: 0 10px;
+      }
       article {
-        padding: 24px 18px;
+        padding: 20px 16px;
         border-radius: 14px;
       }
       body {
-        font-size: 16px;
+        font-size: 15.8px;
+        line-height: 1.9;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      h2 {
+        font-size: 1.24rem;
+        margin: 34px 0 14px;
+        padding-top: 18px;
+        scroll-margin-top: 60px;
+      }
+      h3 {
+        font-size: 1.08rem;
+        scroll-margin-top: 60px;
+      }
+      .toc,
+      .protocol-box {
+        padding: 16px 14px;
+      }
+      blockquote {
+        padding: 14px 16px;
+        margin: 18px 0;
+      }
+      figure {
+        padding: 8px;
+        margin: 18px 0;
+      }
+      .reminder-list li {
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 12px;
+      }
+      .author-bar {
+        font-size: 13.5px;
+        gap: 6px 14px;
       }
     }
 
@@ -412,10 +476,10 @@
     <div class="topbar-inner">
       <div class="topbar-title">ترجمه کامل و روان مقاله | DAN KOE</div>
       <div class="topbar-actions">
-        <a class="btn" href="../">همه مقالات</a>
-        <a class="btn" href="#toc">فهرست مطالب</a>
-        <a class="btn" href="https://x.com/thedankoe/status/2010751592346030461" target="_blank" rel="noopener">مقاله اصلی در X</a>
-        <button class="btn" id="themeToggle" type="button">حالت شب / روز</button>
+        <a class="btn" href="../">مقالات</a>
+        <a class="btn" href="#toc">فهرست</a>
+        <a class="btn" href="https://x.com/thedankoe/status/2010751592346030461" target="_blank" rel="noopener">نسخه اصلی</a>
+        <button class="btn" id="themeToggle" type="button" aria-label="تغییر حالت شب و روز">🌙 شب / روز</button>
       </div>
     </div>
   </header>
