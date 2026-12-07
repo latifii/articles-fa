@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جمنای ۴ نئون: ساخت تیم ایجنت هوش مصنوعی در ۸ قدم (دوره کامل) | ترجمه فارسی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f4f9;
+      --text: #1b2230;
+      --text-muted: #556070;
+      --border: #dfe5ef;
+      --accent: #1a66ff;
+      --accent-soft: #eaf1ff;
+      --quote-bg: #f5f7fc;
+      --code-bg: #111622;
+      --code-text: #e6edf7;
+      --badge-bg: #eef2ff;
+      --badge-text: #254edb;
+      --shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #151b24;
+      --surface-soft: #1c2430;
+      --text: #e6edf3;
+      --text-muted: #9aa6b8;
+      --border: #2a3444;
+      --accent: #5b9bff;
+      --accent-soft: #16253f;
+      --quote-bg: #19212d;
+      --code-bg: #0a0e14;
+      --code-text: #e6edf7;
+      --badge-bg: #1c2a46;
+      --badge-text: #8bb8ff;
+      --shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.95;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .read-progress {
+      position: absolute;
+      bottom: -1px;
+      right: 0;
+      height: 2.5px;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      height: 54px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      margin-right: -10px;
+      border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--border);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+
+    .icon-btn .icon-moon { display: block; }
+    .icon-btn .icon-sun { display: none; }
+    [data-theme="dark"] .icon-btn .icon-moon { display: none; }
+    [data-theme="dark"] .icon-btn .icon-sun { display: block; }
+
+    .article-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      margin: -10px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-pill {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .action-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface);
+      text-decoration: none;
+    }
+
+    .action-pill svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .share-menu-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .share-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 50;
+      min-width: 190px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    .share-popover.open {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .share-item {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 8px 11px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      text-align: right;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .share-item:hover {
+      background: var(--surface-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .share-item svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 28px auto 64px;
+      padding: 0 18px;
+    }
+
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 680px) {
+      article {
+        padding: 22px 18px;
+        border-radius: 14px;
+      }
+      body {
+        font-size: 16px;
+      }
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.45;
+      font-weight: 800;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+
+    .author-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .author-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .author-bar a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      margin: 46px 0 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      scroll-margin-top: 75px;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 28px 0 12px;
+      color: var(--text);
+      scroll-margin-top: 75px;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    ul, ol {
+      margin: 0 0 18px;
+      padding-right: 24px;
+      padding-left: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    strong {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code.inline {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.86em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--accent);
+    }
+
+    .toc {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 24px 0 32px;
+    }
+
+    .toc-title {
+      font-weight: 800;
+      font-size: 15.5px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 6px 18px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14.5px;
+    }
+
+    .toc-grid a {
+      display: block;
+      padding: 4px 0;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .toc-grid a:hover {
+      color: var(--accent);
+    }
+
+    figure {
+      margin: 24px 0;
+      padding: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .media-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 16px 0 6px;
+    }
+
+    .media-pair figure {
+      margin: 0;
+    }
+
+    .tweet-card {
+      background: var(--quote-bg);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 22px 0;
+    }
+
+    .tweet-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: var(--text-muted);
+    }
+
+    .tweet-author {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tweet-handle {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+    }
+
+    .tweet-orig-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-size: 15.5px;
+    }
+
+    .option-tag {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border-right: 3px solid var(--accent);
+      margin: 18px 0 12px;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 16px 0 22px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #263042;
+      background: var(--code-bg);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #1a2232;
+      color: #9cb0cc;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      border-bottom: 1px solid #263042;
+    }
+
+    .copy-btn {
+      font-family: "Vazirmatn", sans-serif;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid #38465e;
+      background: #232e42;
+      color: #e6edf7;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #2f3e58;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 13.3px;
+      line-height: 1.65;
+      color: var(--code-text);
+      white-space: pre;
+    }
+
+    .prompt-card {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+
+    .prompt-title {
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .prompt-translation {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 8px;
+    }
+
+    .author-footer {
+      margin-top: 38px;
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    @page {
+      size: A4;
+      margin: 18mm 16mm;
+    }
+
+    @media print {
+      .topbar,
+      .article-toolbar,
+      .toast,
+      .copy-btn {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 11pt;
+        line-height: 1.8;
+      }
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      article {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        background: #ffffff !important;
+      }
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+      h1, h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      figure, blockquote, .callout, .tweet-card, .prompt-card, .code-wrap, .author-footer {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      figure img {
+        max-height: 165mm;
+        width: auto;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../" aria-label="بازگشت به همه مقالات">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <span>همه مقالات</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="https://github.com/latifii/articles-fa" target="_blank" rel="noopener" title="حمایت با ستاره در گیت‌هاب" aria-label="ستاره در گیت‌هاب">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </a>
+        <a class="icon-btn" href="#toc" title="فهرست مطالب" aria-label="فهرست مطالب">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </a>
+        <button class="icon-btn" id="themeToggle" type="button" title="تغییر حالت شب و روز" aria-label="تغییر حالت شب و روز">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="read-progress" id="readProgress"></div>
+  </header>
+
+  <main class="container">
+    <article>
+      <div class="meta-badges">
+        <span class="badge">دوره کامل ۸ مرحله‌ای</span>
+        <span class="badge">ترجمه روان فارسی</span>
+        <span class="badge">شامل ۲۶ تصویر اصلی مقاله</span>
+      </div>
+
+      <h1>جمنای ۴ نئون (Gemini 4 Neon): ساخت یک تیم ایجنت هوش مصنوعی با بهترین مدل گوگل در ۸ قدم (دوره کامل)</h1>
+
+      <div class="author-bar" style="margin-bottom: 18px; border-bottom: none; padding-bottom: 0;">
+        <span><strong>نویسنده:</strong> Movez (<a href="https://x.com/0xMovez" target="_blank" rel="noopener" class="ltr">@0xMovez</a>)</span>
+        <span><strong>تاریخ انتشار:</strong> ۲۵ نوامبر ۲۰۲۶</span>
+        <span><strong>زمان مطالعه:</strong> حدود ۱۳ دقیقه</span>
+      </div>
+
+      <div class="article-toolbar">
+        <div class="toolbar-group">
+          <div class="share-menu-wrap">
+            <button class="action-pill" id="shareBtn" type="button" aria-label="اشتراک‌گذاری مقاله">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span>اشتراک‌گذاری</span>
+            </button>
+            <div class="share-popover" id="sharePopover">
+              <button class="share-item" type="button" id="copyLinkBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>کپی لینک مقاله</span>
+              </button>
+              <a class="share-item" id="shareX" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <span>اشتراک در X</span>
+              </a>
+              <a class="share-item" id="shareTelegram" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                <span>ارسال در تلگرام</span>
+              </a>
+              <a class="share-item" id="shareWhatsApp" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>ارسال در واتساپ</span>
+              </a>
+            </div>
+          </div>
+
+          <button class="action-pill" type="button" onclick="window.print()" aria-label="چاپ یا ذخیره به عنوان PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span>پرینت / PDF</span>
+          </button>
+        </div>
+
+        <div class="toolbar-group">
+          <a class="action-pill" href="https://github.com/latifii/articles-fa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="color: #eab308;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>Star در گیت‌هاب</span>
+          </a>
+          <a class="action-pill" href="https://x.com/0xMovez/article/2125577359269019791" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            <span>نسخه اصلی در X</span>
+          </a>
+        </div>
+      </div>
+
+      <figure>
+        <img src="images/img_01.jpg" alt="تصویر کاور مقاله Gemini 4 Neon" />
+        <figcaption>تصویر کاور اصلی مقاله</figcaption>
+      </figure>
+
+      <p><strong>جمنای ۴ نئون (Gemini 4 Neon) نادیده‌گرفته‌شده‌ترین مدل هوش مصنوعی این ماه است و ۹۹٪ کاربران آن را با یک‌سوم توان واقعی‌اش اجرا می‌کنند:</strong></p>
+      <ul>
+        <li>نیمی از آن‌ها مدل را در یک پنجره چت امتحان کردند، جواب قابل قبولی گرفتند و دوباره برگشتند سراغ کلود (Claude).</li>
+        <li>نیم دیگر آن را به صورت تکی و روی سطح تفکر <code class="inline">xhigh</code> اجرا می‌کنند و تا ظهر می‌بینند که سهمیه‌شان (Quota) تمام شده است.</li>
+      </ul>
+
+      <p><strong>گوگل این مدل را در ۱۸ نوامبر عرضه کرد:</strong></p>
+
+      <div class="tweet-card">
+        <div class="tweet-header">
+          <div><span class="tweet-author">Google AI</span> <span class="tweet-handle">@GoogleAI</span> · ۱۸ نوامبر</div>
+          <a href="https://x.com/GoogleAI/status/2123168242797809944" target="_blank" rel="noopener">مشاهده پست در X</a>
+        </div>
+        <p>با <strong>Gemini 4 Neon</strong> آشنا شوید — جدیدترین مدل ما که هوش در سطح مرزی (Frontier-level) را همراه با تکمیل سریع و سرتاسری کارها در مهندسی نرم‌افزار پیچیده، کارهای دانشی و گردش‌کارهای علمی ارائه می‌دهد.</p>
+        <p>نئون عملکرد در سطح مرزی را به کارهای روزمره شما می‌آورد و طوری ساخته شده که از پسِ ... <em>(ادامه در پست اصلی)</em></p>
+        <figure>
+          <img src="images/img_02.jpg" alt="پیش‌نمایش ویدیوی معرفی Gemini 4 Neon" />
+          <figcaption>پیش‌نمایش ویدیوی رسمی معرفی Gemini 4 Neon (مدت ویدیو: ۰:۵۲)</figcaption>
+        </figure>
+      </div>
+
+      <div class="callout">
+        پیش از شروع بخش‌های اصلی، اگر مایل هستید برای مطالب بیشتر ساب‌استک من را دنبال کنید: <a href="https://substack.com/@0xmovez" target="_blank" rel="noopener" class="ltr">substack.com/@0xmovez</a>
+      </div>
+
+      <p>اگر فکر می‌کنید نئون صرفاً پاسخ ارزان‌تر گوگل به مدل Opus است، تنها نیستید. من هم همین فکر را می‌کردم.</p>
+      <p>اما نئون برای اینکه یک چت‌بات باشد ساخته نشده است. گوگل آن را طوری ساخته که <strong>رئیس یک تیم</strong> باشد: کار را برنامه‌ریزی کند، تقسیم کند، بررسی کند و در نهایت تایید نهایی بدهد.</p>
+      <p>آمار خود گوگل را ببینید: همین مدل روی بنچمارک <code class="inline">SWE-sweep</code> به تنهایی امتیاز <strong>۱۲.۸٪</strong> می‌گیرد، اما داخل چارچوب تیمی خودش به امتیاز <strong>۳۹.۰٪</strong> می‌رسد. همان وزن‌ها، اما <strong>۳ برابر نتیجه بهتر</strong>.</p>
+      <p>تئو (Theo) هم به همین روش اجرا کرد. در کمتر از ۱۰ ساعت، سوارم (Swarm) نئونِ او رکوردی را زد که مدل دیگری بیش از ۷ روز دنبالش بود: فایل باینری ۵.۹۵ برابر کوچک‌تر و مجموعه تست‌ها ۴۸.۶٪ سریع‌تر.</p>
+
+      <p><strong>در این مقاله دقیقاً به شما نشان می‌دهم چگونه این کار را انجام دهید:</strong></p>
+      <ul>
+        <li>۴ روش دسترسی به نئون، از جمله پلن ۱۹.۹۹ دلاری و مسیر کلید API برای اکانت‌های Workspace</li>
+        <li>تنظیم <code class="inline">Orchestrator</code> که نئون را با ایجنت‌های کارگر (Workers) با نصف قیمت جفت می‌کند</li>
+        <li>نوشتن کل تیم هوش مصنوعی در یک پوشه: برنامه‌ریز (Planner)، کارگرها (Workers) و تاییدکننده (Verifier)</li>
+        <li>پرامپت <code class="inline">/swarm</code> که تاییدکننده‌اش پیش از نهایی‌شدن، ۲ یافته اشتباه را شکار کرد</li>
+        <li>جدیدترین ابزارهای جمنای (ویدیو، صدا و اسناد به عنوان خروجی ابزار که ۲۳ نوامبر منتشر شد) داخل Claude Code و Codex</li>
+        <li>پیاده‌سازی همین تیم در قالب کد با ADK، و ساخت یک استودیوی موشن دیزاین روی آن</li>
+        <li>۹ پرامپت آماده برای کپی و استفاده فوری</li>
+      </ul>
+
+      <p>فقط یک شب برای راه‌اندازی وقت بگذارید. پس این مقاله را ذخیره کنید، چون دوباره به آن برمی‌گردید.</p>
+
+      <nav class="toc" id="toc">
+        <div class="toc-title">فهرست مطالب مقاله</div>
+        <ul class="toc-grid">
+          <li><a href="#map">نقشه کلی: چه کسی در تیم نئون چه کاری انجام می‌دهد</a></li>
+          <li><a href="#step-1">۰۱. نصب و انتخاب جایگاه خودتان</a></li>
+          <li><a href="#step-2">۰۲. تنظیم مغز تیم: Orchestrator و سطوح تفکر</a></li>
+          <li><a href="#step-3">۰۳. نوشتن تیم در پوشه .agents/</a></li>
+          <li><a href="#step-4">۰۴. اجرای اولین swarm تاییدشده</a></li>
+          <li><a href="#step-5">۰۵. ترکیب مدل‌های آزمایشگاه‌های مختلف در T3 Code</a></li>
+          <li><a href="#step-6">۰۶. دادن ابزارهای جمنای به همه ایجنت‌ها</a></li>
+          <li><a href="#step-7">۰۷. ارائه تیم به عنوان کد با ADK</a></li>
+          <li><a href="#step-8">۰۸. تبدیل آن به یک استودیوی موشن دیزاین</a></li>
+          <li><a href="#prompts">بسته ۹ پرامپت آماده (Prompt pack)</a></li>
+          <li><a href="#costs">هزینه واقعی چقدر می‌شود؟</a></li>
+          <li><a href="#first-evening">برنامه اولین شب شما + جمع‌بندی</a></li>
+        </ul>
+      </nav>
+
+      <h3 id="map">نقشه کلی: چه کسی در تیم نئون چه کاری انجام می‌دهد</h3>
+      <p>پست معرفی خود گوگل، معماری مدنظر را در یک جمله توضیح می‌دهد: یک هماهنگ‌کننده (<code class="inline">Orchestrator</code>) سریع و با قدرت قضاوت بالا که زیرایجنت‌های موازی <code class="inline">Hydrogen</code> را هدایت می‌کند.</p>
+
+      <figure>
+        <img src="images/img_03.jpg" alt="نمودار کامل تیم نئون" />
+        <figcaption>تیم کامل. شماره‌ها ترتیب یک اجرا را نشان می‌دهند: ورود پرامپت (۱)، ارسال شرح وظایف به کارگرها (۲)، گزارش کارگرها به تاییدکننده (۳)، ابزارهای درخواستی در لحظه (۴)، نتیجه تاییدشده (۵)، بازگشت به شما (۶).</figcaption>
+      </figure>
+
+      <p>جایگاه‌ها و نقش‌ها در این تیم عبارت‌اند از:</p>
+      <ul>
+        <li><strong>Gemini 4 Neon (سطح High):</strong> مخزن کد (Repo) را می‌خواند، شرح وظایف (Brief) می‌نویسد، وقتی کارگری گیر کرد برنامه را اصلاح می‌کند و تایید نهایی می‌دهد.</li>
+        <li><strong>Gemini 4 Hydrogen:</strong> هر کدام یک کار محدود و مشخص دارند، کپی کاری خودشان را دارند و تا زمانی که صدا زده نشوند (Mention)، بدون مصرف توکن در حالت خواب می‌مانند.</li>
+        <li><strong>یک مدل متفاوت با کانتکست تازه (Verifier):</strong> مسیر فایل‌ها، شماره خط‌ها و تست‌ها را بررسی می‌کند. دلیل استفاده از یک مدل متفاوت این است که نقاط کورِ مشترک با کارگرها نداشته باشد.</li>
+        <li><strong>gemini-api CLI:</strong> تحقیق عمیق (Deep Research)، ساخت تصویر، ویدیو، صدا و موسیقی. هر ایجنتی که به ترمینال/شل دسترسی داشته باشد می‌تواند آن را صدا بزند.</li>
+      </ul>
+
+      <h2 id="step-1">۰۱. نصب و انتخاب جایگاه خودتان</h2>
+      <p><strong>نئون از چهار درِ مختلف به دست شما می‌رسد و اینکه کدام را انتخاب کنید، نحوه پرداخت هزینه‌تان را مشخص می‌کند.</strong></p>
+      <ul>
+        <li>اپلیکیشن <strong>Antigravity</strong> و ابزار خط فرمان <code class="inline">agy</code> از سهمیه اشتراک AI Pro یا Ultra شما استفاده می‌کنند.</li>
+        <li><strong>T3 Code</strong> هم همین محیط اجرایی Antigravity را از طریق ACP به کار می‌گیرد، بنابراین آن هم از اشتراک شما مصرف می‌کند.</li>
+      </ul>
+      <p>از طرف دیگر، <strong>Gemini API</strong> و <strong>ADK</strong> به ازای هر توکن هزینه محاسبه می‌کنند. فعلاً یک مسیر اصلی را انتخاب کنید. بعداً بدون نیاز به دوباره کاری می‌توانید بقیه را هم اضافه کنید، چون همه آن‌ها از یک پوشه مشترک <code class="inline">.agents/</code> و فایل <code class="inline">AGENTS.md</code> می‌خوانند.</p>
+
+      <div class="option-tag">گزینه A · اپلیکیشن یا CLI آنتی‌گراویتی (اشتراکی)</div>
+      <p>اپلیکیشن دسکتاپ ساده‌ترین جا برای دیدن یک Swarm است. نسخه CLI هم همانی است که روی سرور یا از طریق SSH نیاز خواهید داشت.</p>
+
+      <figure>
+        <img src="images/img_04.jpg" alt="نصب، بررسی نسخه و هدر نشست با انتخاب Orchestrator" />
+        <figcaption>نصب، بررسی نسخه و هدر نشست در حالت انتخاب‌شده روی Orchestrator (برگرفته از مستندات Antigravity CLI).</figcaption>
+      </figure>
+
+      <p>نصب CLI در هر دو سیستم دو دقیقه زمان می‌برد:</p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>Shell / PowerShell</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre># macOS / Linux (installs to ~/.local/bin/agy)
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+
+# Windows PowerShell
+irm https://antigravity.google/cli/install.ps1 | iex
+
+# check and start
+agy --version
+agy</pre>
+      </div>
+
+      <p>در اپلیکیشن مسیر <strong>New Project → Add Folder → Create</strong> را بزنید و سپس حالت <strong>Local</strong> یا <strong>New worktree</strong> را انتخاب کنید. در اولین اجرا گزینه <strong>Bring over my setup from other Agentic Developer Tools</strong> به شما نمایش داده می‌شود. اگر از قبل سرورهای MCP، مهارت‌ها (Skills) یا قوانینی (Rules) در Claude Code، Codex، Cursor یا Gemini CLI دارید، به آن بله بگویید تا به جای کپی دستی فایل‌ها، آن‌ها را منتقل کند.</p>
+
+      <div class="option-tag">گزینه B · کلید API به جای اشتراک</div>
+      <p>اگر روی اکانت سازمانی (Workspace) هستید که امکان خرید AI Pro ندارد (دقیقاً همان دیواری که ریچی در توییت زیر به آن خورد)، CLI را با یک کلید پرداختی Gemini API اجرا کنید.</p>
+      <p>این تنظیم را در مسیر <code class="inline">~/.gemini/antigravity-cli/settings.json</code> قرار دهید:</p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>settings.json</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre>{ "modelProvider": "gemini" }</pre>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>Shell</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre>export GEMINI_API_KEY="your-key"
+agy   # هدر اکنون باید عبارت "Gemini API key" را نشان دهد</pre>
+      </div>
+
+      <div class="tweet-card">
+        <div class="tweet-header">
+          <div><span class="tweet-author">Richie</span> <span class="tweet-handle">@richiemcilroy</span> · ۲۴ نوامبر</div>
+          <a href="https://x.com/richiemcilroy/status/2125021999776903485" target="_blank" rel="noopener">مشاهده پست در X</a>
+        </div>
+        <p>باشه، تسلیم شدم. بهترین راه استفاده از Gemini 4 Neon در T3 Code با بیشترین سهمیه مصرفی چیه؟</p>
+        <p>از زمانی که Cursor مد شده بود از مدل‌های جمنای استفاده نکرده بودم. دفعه قبل مجبور شدم وارد یک سایت عجیب گوگل به اسم «App Studio» یا چیزی شبیه این بشم که نیاز به ... <em>(ادامه در پست اصلی)</em></p>
+      </div>
+
+      <div class="option-tag">گزینه C · ابزار T3 Code (همه آزمایشگاه‌ها در یک پنجره)</div>
+      <p>این بخش را در قدم ۵ به طور کامل توضیح داده‌ایم.</p>
+      <p>اگر از قبل T3 Code ابزار روزانه شماست، از همان‌جا شروع کنید: به مسیر <strong>Settings → Providers → Antigravity</strong> بروید، محیط اجرایی (Runtime) را نصب کنید و وارد شوید. نئون در همان فهرست مدل‌ها در کنار اکانت‌های Claude و GPT شما ظاهر می‌شود.</p>
+
+      <figure>
+        <img src="images/img_05.jpg" alt="نصب و ورود به Antigravity در T3 Code" />
+        <figcaption>نمایی از انتخاب و اتصال مدل‌ها</figcaption>
+      </figure>
+
+      <p>در Antigravity، مدل نئون برای مشترکان پولی Google AI Pro و Ultra (و کاربران سازمانی از طریق Gemini for business) در حال عرضه است.</p>
+      <p>اما خود دستور <strong>/swarm</strong> روی همه پلن‌ها کار می‌کند؛ بنابراین حتی روی پلن رایگان هم می‌توانید این روش کار را با مدل‌هایی که می‌بینید یاد بگیرید و به محض ارتقا، هماهنگ‌کننده (Orchestrator) را روی نئون بگذارید.</p>
+
+      <h2 id="step-2">۰۲. تنظیم مغز تیم: Orchestrator و سطوح تفکر</h2>
+      <p><strong>مهم‌ترین تنظیم، یک پرامپت نیست؛ بلکه انتخاب گزینه «Orchestrator» در منوی انتخاب مدل است.</strong></p>
+
+      <figure>
+        <img src="images/img_06.jpg" alt="انتخاب Orchestrator در منوی انتخاب مدل" />
+        <figcaption>انتخاب Orchestrator در بخش انتخاب مدل</figcaption>
+      </figure>
+
+      <p>حالت Orchestrator دو مدل را در یک نشست کنار هم اجرا می‌کند: <strong>نئون</strong> به عنوان برنامه‌ریز و <strong>هیدروژن</strong> به عنوان مجری. هر زمان هیدروژن به مشکل یا اصطکاک بخورد، کنترل را به نئون برمی‌گرداند تا وضعیت را بررسی کند، برنامه را اصلاح کند و دوباره ادامه دهد.</p>
+      <p>به این ترتیب، در تصمیم‌گیری‌ها از قدرت قضاوت نئون استفاده می‌کنید و برای تایپ کدها و کارهای سنگین اجرایی هزینه هیدروژن را می‌پردازید.</p>
+
+      <p><strong>تنظیم زوج مدل‌ها:</strong></p>
+      <ol>
+        <li>منوی انتخاب مدل زیر کادر چت را باز کنید و <strong>Orchestrator · Gemini 4 Neon High</strong> را انتخاب کنید.</li>
+        <li>برای تغییر این جفت، به مسیر <strong>Settings → Models → Orchestrator Settings</strong> بروید. گزینه‌های برنامه‌ریز (Planner) شامل Gemini 4 Neon (پیش‌فرض)، Carbon، Argon و Claude Opus 5.5 هستند. گزینه‌های مجری (Executor) نیز Gemini 4 Hydrogen (پیش‌فرض) و Claude Sonnet 5.5 هستند.</li>
+        <li>در هفته اول همه چیز را روی پیش‌فرض بگذارید. فقط برای کارهای چندروزه و بلندمدت، برنامه‌ریز را به Carbon تغییر دهید.</li>
+      </ol>
+
+      <h3>سطح تفکر را متناسب با نوع کار انتخاب کنید:</h3>
+      <p>نئون چهار سطح تفکر دارد: <code class="inline">low</code>، <code class="inline">medium</code>، <code class="inline">high</code> (پیش‌فرض) و <code class="inline">xhigh</code>.</p>
+      <p>تنظیمات قدیمی دیگر کار نمی‌کنند. اگر هنگام مهاجرت از Gemini 3.x پارامتر <code class="inline">thinking_budget</code> یا <code class="inline">MINIMAL</code> را به API بفرستید، خطای HTTP 400 می‌گیرید؛ پس آن‌ها را از کدهایتان حذف کنید.</p>
+
+      <figure>
+        <img src="images/img_07.png" alt="نمودار هزینه و عملکرد سطوح تفکر Gemini 4 Neon" />
+        <figcaption>مقایسه هزینه و دقت سطوح مختلف تفکر در نئون</figcaption>
+      </figure>
+
+      <p>شیب منحنی هزینه تندتر از آن چیزی است که به نظر می‌رسد. آدام هولتر (Adam Holter) هزینه هر تسک را نسبت به سطح <code class="inline">low</code> به ترتیب <strong>۱x</strong>، <strong>۲.۵x</strong>، <strong>۵x</strong> و <strong>۸.۶x</strong> اندازه‌گیری کرده است.</p>
+      <p>رفتن از <code class="inline">high</code> به <code class="inline">xhigh</code> حدود ۷۲٪ هزینه بیشتری به ازای هر تسک دارد و فقط ۴.۳+ امتیاز در Terminal-Bench Science، ۱.۱+ در FrontierCode، و ۰.۱+ در AutomationBench اضافه می‌کند — و در عین حال در آزمون GDP.pdf واقعاً ۵.۴ امتیاز افت می‌کند!</p>
+      <p>فیلیپ اشمید (Philipp Schmid) از گوگل دیپ‌مایند قانونی داده که من هم از آن استفاده می‌کنم:</p>
+
+      <div class="tweet-card">
+        <div class="tweet-header">
+          <div><span class="tweet-author">Philipp Schmid</span> <span class="tweet-handle">@_philschmid</span> · ۲۳ نوامبر</div>
+          <a href="https://x.com/_philschmid/status/2124840350472622124" target="_blank" rel="noopener">مشاهده پست در X</a>
+        </div>
+        <p>پیش‌فرض‌های میزان تلاش تفکر (Thinking Effort) برای Gemini 4 Neon:</p>
+        <ul>
+          <li><strong>Medium:</strong> برای رفت‌وبرگشت‌های سریع وقتی خودم درگیر کار هستم</li>
+          <li><strong>High:</strong> مدل اصلی روزمره برای کدنویسی و ایجنت‌ها</li>
+          <li><strong>xHigh:</strong> برای معماری، دیباگ کردن و استدلال‌های عمیق</li>
+        </ul>
+        <p>کار را روی High شروع کنید. سطح xhigh را نگه دارید برای ارزیابی (Evaluation)، دیباگ، تست و کارهای طولانی‌مدت.</p>
+      </div>
+
+      <h2 id="step-3">۰۳. نوشتن تیم در پوشه <span class="ltr">.agents/</span></h2>
+      <p>یک Swarm بدون قوانین مکتوب، در هر اجرا مجبور است مخزن کد شما را از اول کشف و یادگیری کند. Antigravity پیش از شروع هر ایجنت، مجموعه ثابتی از فایل‌ها را می‌خواند؛ پس محل واقعی زندگی تیم شما دقیقاً همین‌جاست.</p>
+      <p>این ابزار فایل‌های <code class="inline">AGENTS.md</code> و <code class="inline">GEMINI.md</code> را از ریشه پروژه و پوشه‌های والد بارگذاری می‌کند، به علاوه تمام محتوای داخل <code class="inline">.agents/</code>. تنظیمات پیش‌فرض شخصی شما هم در <code class="inline">~/.gemini/config/</code> قرار می‌گیرد.</p>
+
+      <p><strong>ساختار پوشه:</strong></p>
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>Directory Structure</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre>your-repo/
+├── AGENTS.md                 # قوانین مشترک: برای همه ایجنت‌ها و همه ابزارها
+├── GEMINI.md                 # یادداشت‌های مخصوص جمنای (اختیاری)
+└── .agents/
+    ├── agents/               # زیرایجنت‌های سفارشی، هر کدام یک فایل .md
+    │   ├── planner.md
+    │   ├── implementer.md
+    │   ├── verifier.md
+    │   └── motion-designer.md
+    ├── rules/*.md
+    ├── skills/&lt;name&gt;/SKILL.md
+    ├── hooks.json
+    └── mcp_config.json</pre>
+      </div>
+
+      <p>Antigravity یک لایه به عمق پوشه‌ها را اسکن می‌کند. یک زیرایجنت می‌تواند در مسیر <code class="inline">.agents/agents/&lt;name&gt;/agent.md</code> هم قرار بگیرد اگر فایل‌های کمکی کنار خودش نیاز داشته باشد.</p>
+
+      <p><strong>فایل <code class="inline">AGENTS.md</code> را برای یک تیم بنویسید، نه برای یک نفر:</strong></p>
+      <p>سیستم Swarm شرح وظایف‌ها (Briefs) را در سه بخش می‌فرستد: کارگر مالک چه چیزی است، به چه چیزهایی نباید دست بزند، و چه زمانی کارش تمام‌شده (Done) حساب می‌شود.</p>
+      <p>قوانین خود را دقیقاً با همین قالب بنویسید تا هر شرح وظیفه‌ای به صورت خودکار آن‌ها را به ارث ببرد.</p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>AGENTS.md</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre># AGENTS.md
+
+## Project
+&lt;one paragraph: what this repo is, stack, how to run it&gt;
+
+## Commands (agents may run these without asking)
+- install: pnpm install
+- test: pnpm test
+- typecheck: pnpm tsc --noEmit
+- lint: pnpm lint
+
+## Ownership
+- app/(marketing)/  → landing work only
+- content/          → copy only, Markdown
+- lib/billing/      → nobody edits without @verifier sign-off
+
+## Done means
+- tests and typecheck pass
+- every claim in a report has a repo-relative path + 1-based line number
+- post "@verifier [done]" with a summary under 15 lines
+
+## Never
+- push, deploy or touch .env*
+- rewrite files outside your owned paths
+- invent numbers: if you did not measure it, say "not measured"</pre>
+      </div>
+      <div class="callout">
+        <strong>خلاصه بخش‌های این فایل AGENTS.md:</strong><br/>
+        • <strong>Project:</strong> یک پاراگراف درباره چیستی پروژه، تکنولوژی‌ها و نحوه اجرا.<br/>
+        • <strong>Commands:</strong> دستوراتی که ایجنت‌ها بدون اجازه گرفتن مجاز به اجرایشان هستند.<br/>
+        • <strong>Ownership:</strong> مالکیت مسیرها (مثلاً در <code class="inline">lib/billing/</code> هیچ‌کس بدون تایید <code class="inline">@verifier</code> حق ویرایش ندارد).<br/>
+        • <strong>Done means:</strong> شرط پایان کار: تست و تایپ‌چک پاس شوند، هر ادعا مسیر نسبی و شماره خط (شروع از ۱) داشته باشد، و خلاصه‌ای زیر ۱۵ خط با تگ <code class="inline">@verifier [done]</code> ارسال شود.<br/>
+        • <strong>Never:</strong> خط قرمزها: هرگز پوش/دیپلوی نکنید یا به <code class="inline">.env*</code> دست نزنید، بیرون از مسیر خودتان فایل بازنویسی نکنید، و عدد نسازید (اگر چیزی را اندازه‌گیری نکرده‌اید بنویسید <code class="inline">not measured</code>).
+      </div>
+
+      <p><strong>زیرایجنت‌های سفارشی (Custom subagents):</strong></p>
+      <p>هر فایل شامل یک بخش تنظیمات YAML در بالا و یک پرامپت سیستمی است. فقط <code class="inline">name</code> و <code class="inline">description</code> اجباری هستند.</p>
+      <p>این فایل <code class="inline">verifier</code> است که من استفاده می‌کنم، چون هزینه‌اش را به سرعت جبران می‌کند:</p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>.agents/agents/verifier.md</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre>---
+name: verifier
+description: Read-only reviewer. Checks every path, line number and test claim in worker reports before anything is accepted.
+tools: [view_file, grep_search, find_by_name, run_command]
+model: pro
+commandExecutionPolicy: sandbox
+skills: [skills/test-runner]
+---
+You review, you never edit.
+For each report you receive:
+1. Open every file path cited. If a path or 1-based line number is wrong, reply to the author with the exact mismatch.
+2. Re-run the commands the worker claims passed (test, typecheck). Paste the last 20 lines of output.
+3. Flag any number that has no command or file behind it.
+Only post "[accepted]" when all three hold. Otherwise post "[rejected]" with a numbered list of fixes.</pre>
+      </div>
+      <p>دستورالعمل این Verifier می‌گوید: «تو فقط بازبینی می‌کنی، هرگز ویرایش نمی‌کنی. برای هر گزارش: ۱) تک‌تک مسیرهای ارجاع‌شده را باز کن و اگر مسیر یا شماره خط اشتباه بود مغایرت دقیق را به نویسنده بگو. ۲) دستوراتی که کارگر ادعا کرده پاس شده‌اند را دوباره اجرا کن و ۲۰ خط آخر خروجی را بچسبان. ۳) هر عددی که پشتش دستور یا فایل نباشد را علامت بزن. فقط وقتی هر سه درست بود بنویس <code class="inline">[accepted]</code>؛ در غیر این صورت <code class="inline">[rejected]</code> را با فهرست شماره‌دار اصلاحات بفرست.»</p>
+
+      <p>سایر فیلدهای کاربردی که خوب است بشناسید: <code class="inline">mainAgent</code> و <code class="inline">subagent</code> (جایی که قابل استفاده هستند)، <code class="inline">mcpServers</code> و <code class="inline">commandExecutionPolicy</code> با مقادیر <code class="inline">off</code>، <code class="inline">auto</code>، <code class="inline">eager</code> یا <code class="inline">sandbox</code> (پیش‌فرض). تا زمانی که به کارگرها اعتماد کامل پیدا نکرده‌اید، آن‌ها را روی <code class="inline">sandbox</code> نگه دارید.</p>
+
+      <figure>
+        <img src="images/img_08.jpg" alt="بخش Customizations و Agents در نوار کناری" />
+        <figcaption>بخش Customizations در نوار کناری و نمایش ایجنت‌ها</figcaption>
+      </figure>
+
+      <p>در نوار کناری بخش <strong>Customizations</strong> را باز کنید. چهار ایجنت شما زیر بخش Agents ظاهر می‌شوند. در چت تایپ کنید <code class="inline">@verifier check README.md</code> تا در کانتکست مستقل خودش به شما پاسخ دهد.</p>
+
+      <h2 id="step-4">۰۴. اجرای اولین <span class="ltr">/swarm</span> تاییدشده</h2>
+      <p><strong>تایپ کنید <code class="inline">/swarm</code>، کلید Tab را بزنید و سپس کار را به صورت مسیرهای مجزا (Tracks) به علاوه یک تاییدکننده (Verifier) توضیح دهید.</strong> گفتگوی شما تبدیل به <code class="inline">@coordinator</code> (هماهنگ‌کننده) می‌شود.</p>
+
+      <figure>
+        <img src="images/img_09.jpg" alt="محیط تخته اشتراکی /swarm" />
+        <figcaption>نمای تخته مشترک (Board) در اجرای /swarm</figcaption>
+      </figure>
+
+      <p>هماهنگ‌کننده حدود یک دقیقه مخزن کد را بررسی می‌کند، کارگرهای نام‌گذاری‌شده را می‌سازد و برای هر کدام یک شرح وظیفه عمومی روی تخته مشترک می‌گذارد. کارگرهایی که منتظر هستند هیچ توکنی مصرف نمی‌کنند. شما فقط یک تخته مشترک را نگاه می‌کنید، نه دوازده تبِ چت جداگانه را.</p>
+
+      <div class="tweet-card">
+        <div class="tweet-header">
+          <div><span class="tweet-author">Kevin Hou</span> <span class="tweet-handle">@kevinhou22</span> · ۲۳ نوامبر</div>
+          <a href="https://x.com/kevinhou22/status/2124994672682733856" target="_blank" rel="noopener">مشاهده پست در X</a>
+        </div>
+        <p>اگر هنوز <code class="inline">/swarm</code> را با نئون و Orchestrator امتحان نکرده‌اید، چیز بزرگی را از دست داده‌اید.</p>
+        <p>سهمیه‌ها هم همین الان ریست شدند؛ بهترین زمان برای امتحانش است.</p>
+        <figure>
+          <img src="images/img_10.jpg" alt="پیش‌نمایش ویدیوی Kevin Hou درباره /swarm" />
+          <figcaption>پیش‌نمایش ویدیوی توییت کوین هو (مدت ویدیو: ۰:۱۴)</figcaption>
+        </figure>
+      </div>
+
+      <p>اولین Swarm شما نباید هیچ فایلی را ویرایش کند (فقط خواندنی باشد).</p>
+      <p>این دقیقاً همان پرامپتی است که فلاویو کوپس (Flavio Copes) بعد از توصیه کوین هو روی سایت خودش اجرا کرد و الگوی فوق‌العاده‌ای است، چون نام فایل‌ها، فرمت خروجی و وظیفه تاییدکننده را دقیق مشخص می‌کند:</p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>/swarm Read-Only Audit Prompt</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre>/swarm Audit three areas of flaviocopes.com with separate read-only workers:
+(1) scripts/check-internal-links.mjs and recent drafts for broken internal links,
+(2) scripts/audit-images.mjs and public/images/ for oversized or unused assets,
+(3) scripts/build-site.mjs and package.json for the biggest build-time bottlenecks.
+Have a verifier cross-check every reported file path and line number,
+then post one ranked summary on the board.</pre>
+      </div>
+      <div class="prompt-translation">
+        <strong>ترجمه پرامپت:</strong> سه بخش از سایت را با کارگرهای مجزای فقط‌خواندنی بررسی کن: (۱) لینک‌های داخلی خراب، (۲) فایل‌های تصویری بیش‌ازحد بزرگ یا بلااستفاده، (۳) بزرگ‌ترین گلوگاه‌های زمان بیلد. یک Verifier بگذار که تک‌تک مسیرها و شماره خط‌های گزارش‌شده را کنترل متقابل کند و در نهایت یک خلاصه رتبه‌بندی‌شده روی تخته بگذارد.
+      </div>
+
+      <p>سه بخش پروژه خودتان را جایگزین کنید. همین ساختار را حفظ کنید: مسیرهای شماره‌گذاری‌شده، حالت فقط‌خواندنی، بررسی مسیرها و شماره خط‌ها توسط Verifier و یک خلاصه رتبه‌بندی‌شده.</p>
+
+      <figure>
+        <img src="images/img_11.jpg" alt="اجرای Swarm روی سایت فلاویو کوپس" />
+        <figcaption>فرآیند اجرای Swarm ممیزی روی پروژه</figcaption>
+      </figure>
+
+      <h3>در آن اجرا دقیقاً چه اتفاقی افتاد؟</h3>
+      <p>پنج عضو ساخته شدند: <code class="inline">@links-auditor</code>، <code class="inline">@images-auditor</code>، <code class="inline">@build-auditor</code>، <code class="inline">@verifier</code> و <code class="inline">@monitor</code>؛ همگی روی مدل <code class="inline">gemini-4-hydrogen</code>.</p>
+      <p>کارگرها گزارش‌های خود را فرستادند. سپس Verifier دو ادعای اشتباه را در گزارش شماره ۷ پرچم‌گذاری کرد. کارگر بررسی لینک‌ها ۹ دقیقه و ۴۲ ثانیه بعد گزارش اصلاح‌شده را فرستاد، Verifier آن را امضا و تایید کرد و هماهنگ‌کننده در پست شماره ۱۴ یک خلاصه رتبه‌بندی‌شده ۱۰ موردی منتشر کرد.</p>
+
+      <figure>
+        <img src="images/img_12.jpg" alt="بررسی و رد ادعاهای نادرست توسط Verifier" />
+        <figcaption>برخورد Verifier با ادعاهای اشتباه و اصلاح گزارش</figcaption>
+      </figure>
+
+      <p>یافته‌ها کاملاً واقعی و دقیق بودند: ۲۳۳ مگابایت فایل بلااستفاده یا پنهان، یک اسکریپت بررسی تصویر که ۳۰۲۱ عکس از ۳۶۴۶ عکس را جا انداخته بود، یک بررسی‌کننده لینک که نسبت به ۷۹ اپلیکیشن پولی کور بود، و فرایند بیلدی که با همزمانی (Concurrency) عدد ۲ روی حدود ۸٬۷۲۱ آرتیفکت اجرا می‌شد.</p>
+
+      <figure>
+        <img src="images/img_13.jpg" alt="خلاصه رتبه‌بندی‌شده نهایی Swarm" />
+        <figcaption>خروجی نهایی رتبه‌بندی‌شده پس از تایید</figcaption>
+      </figure>
+
+      <p>یک چت معمولی دو مورد اول را با اعتماد به نفس گزارش می‌داد و هرگز آن‌ها را بررسی مجدد نمی‌کرد.</p>
+
+      <p><strong>بعد نوبت نوشتن کد می‌رسد:</strong></p>
+      <p>وقتی اجرای فقط‌خواندنی درست جواب داد، مالکیت تغییر کدها را به تیم بدهید. دو پرامپت برگرفته از مستندات Antigravity:</p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>/swarm Validation Prompt</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre>/swarm Add input validation to the three API handlers in src/routes/users.ts,
+src/routes/orders.ts and src/routes/products.ts. Give each handler its own worker,
+add tests next to each handler, and have a verifier run npm test when they finish.</pre>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>/swarm Retry + Cross-Model Verifier Prompt</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre>/swarm Add retry with exponential backoff to the HTTP client in pkg/httpclient
+and the webhook sender in pkg/webhooks. Run the verifier on a different model
+than the workers, and have it check for race conditions and run go test -race ./...</pre>
+      </div>
+
+      <p>آن خط دوم خیلی مهم است. به طور پیش‌فرض، کارگرها روی همان مدلی اجرا می‌شوند که گفتگوی شما روی آن است.</p>
+      <p>درخواست اینکه Verifier روی یک مدل متفاوت اجرا شود، یک نظر دوم به شما می‌دهد که نقاط کور مشابه کارگرها را ندارد.</p>
+
+      <h2 id="step-5">۰۵. ترکیب مدل‌های آزمایشگاه‌های مختلف در T3 Code</h2>
+      <p>بهترین چیدمان‌هایی که برای نئون دیدم، برای همه چیز از نئون استفاده نمی‌کنند. آن‌ها صندلی‌هایی را به نئون می‌دهند که در آن‌ها برنده است و بقیه کارها را از طریق اشتراک‌های خودشان به مدل‌های آزمایشگاه‌های دیگر می‌سپارند.</p>
+      <p>T3 Code این کار را ساده می‌کند، چون محیط بومی هر آزمایشگاه را کنار هم اجرا می‌کند: Claude Code، Codex و حالا Antigravity از طریق ایجنت رسمی ACP (PR شماره ۹۳۴۸ از t3dotgg).</p>
+
+      <div class="tweet-card">
+        <div class="tweet-header">
+          <div><span class="tweet-author">Theo - t3.gg</span> <span class="tweet-handle">@theo</span> · ۱۹ نوامبر</div>
+          <a href="https://x.com/theo/status/2123273253850628260" target="_blank" rel="noopener">مشاهده پست در X</a>
+        </div>
+        <p>با عرضه یک مدل فوق‌العاده غیرمنتظره دیگر، خیلی خوشحالم که داخل T3 Code هستم.</p>
+        <ul>
+          <li>مدل Fable مسئول اصلی پیاده‌سازی</li>
+          <li>GPT-6.2 Astra به عنوان تستر بازی (Playtester)</li>
+          <li>Gemini 4 Neon به عنوان نویسنده انحصاری متن‌ها (Copywriter)</li>
+        </ul>
+        <p>همگی با محیط‌ها و اشتراک‌های بومی خودشان :)</p>
+        <figure>
+          <img src="images/img_14.webp" alt="تصویر محیط T3 Code در توییت Theo" />
+          <figcaption>تصویر محیط T3 Code از توییت تئو</figcaption>
+        </figure>
+      </div>
+
+      <p>انتخاب نقش تئو کاملاً حساب‌شده است. نئون خوب می‌نویسد و از دستورهای منفی (Negative Instructions) دقیق پیروی می‌کند. او مدل را با این دستور تست کرد که سبک نوشتاری یک Skill را نادیده بگیرد، و مدل دقیقاً همین کار را کرد.</p>
+      <p>در بازبینی کد (Code Review)، نئون ۲۱ ایراد معتبر، ۵ ایراد جزئی و <strong>۰ اشتباه</strong> به او تحویل داد. اما در سوالات معماری، ۱۰ مورد از ۷۲ ادعایش اشتباه بود. پس نتیجه: نئون می‌نویسد و بازبینی می‌کند، مدل دیگری پیاده‌سازی را رهبری می‌کند، و مدل سوم نقش کاربر را بازی می‌کند.</p>
+      <p>و این اتفاق فقط محدود به T3 Code نیست. نئون دارد کاربران ویرایشگرهای دیگر را هم جذب می‌کند:</p>
+
+      <div class="tweet-card">
+        <div class="tweet-header">
+          <div><span class="tweet-author">lauren</span> <span class="tweet-handle">@poteto</span> · ۲۴ نوامبر</div>
+          <a href="https://x.com/poteto/status/2125340394938593344" target="_blank" rel="noopener">مشاهده پست در X</a>
+        </div>
+        <p>هیچ‌وقت فکر نمی‌کردم این را بگویم، ولی الان مدل روزمره من در Cursor جمنای نئون است. مدل خوبیه.</p>
+      </div>
+
+      <p><strong>نحوه اتصال Antigravity در T3 Code:</strong></p>
+      <ol>
+        <li>به <strong>Settings → Providers</strong> بروید، <strong>Antigravity</strong> را فعال کنید و روی نصب محیط اجرایی (Install runtime) کلیک کنید (نسخه ۱.۵ به بالا لازم است، ۱.۵.۱۲ پیشنهاد می‌شود، حجم حدود ۱.۲۵ گیگابایت).</li>
+        <li>با یکی از چهار روش زیر وارد شوید (Sign in): اکانت گوگل، Gemini Enterprise، کلید Gemini API یا Agent Platform (Vertex). کاربران Workspace که نمی‌توانند AI Pro بخرند باید از کلید API یا مسیر Enterprise استفاده کنند.</li>
+        <li>در لیست مدل‌ها Gemini 4 Neon را انتخاب کنید. انتخابگر سطح تفکر درست کنار آن قرار دارد.</li>
+        <li>دستورهای بومی عبور داده می‌شوند: <code class="inline">/plan</code>، <code class="inline">/compact</code>، <code class="inline">/goal</code>. مهارت‌ها از پوشه <code class="inline">.agents/skills</code> بارگذاری می‌شوند، یعنی همان پوشه قدم ۳.</li>
+      </ol>
+
+      <figure>
+        <img src="images/img_15.jpg" alt="اتصال Antigravity و انتخاب مدل در T3 Code" />
+        <figcaption>نمای تنظیمات Antigravity و لیست مدل‌ها در T3 Code</figcaption>
+      </figure>
+
+      <p><strong>چیدمانی که خوب جواب می‌دهد:</strong></p>
+      <ul>
+        <li><strong>برنامه‌ریز و بازبین (Planner & Reviewer):</strong> نئون روی سطح High. قدرت قضاوت قوی، نگارش عالی، و به اندازه کافی ارزان برای اجرا روی هر PR.</li>
+        <li><strong>پیاده‌سازی حجیم (Bulk implementation):</strong> هیدروژن از طریق Orchestrator، یا اشتراک Claude اگر از قبل برایش هزینه می‌کنید.</li>
+        <li><strong>تست‌کننده نهایی (Playtester):</strong> حتماً از یک آزمایشگاه کاملاً متفاوت. نباید برنامه اولیه را خوانده باشد.</li>
+        <li><strong>کارهای سنگین سه‌بعدی و شیدر (3D & Shaders):</strong> نئون را به عنوان تنها مدل نگذارید. تئو خروجی سه‌بعدی آن را ضعیف خواند و دموهای سوارم که ظاهر عالی دارند، ظاهرشان را انسان مشخص کرده است.</li>
+      </ul>
+
+      <p>داستان راه‌اندازی تئو بهترین مدرک برای ایده «تیم» است: او به نئون گفت روی دستگاه ویندوزی‌اش Antigravity را با احراز هویت راه‌اندازی کند، در T3 Code تستش کند و به یک رشته چت دیگر اطلاع دهد؛ کل این کار در ۸ دقیقه انجام شد.</p>
+      <p>در حین این کار، نئون متوجه شد آداپتور Antigravity در T3 Code فریم‌های <code class="inline">html_render</code> را می‌اندازد، مشکل را دور زد و یک PR هم باز کرد.</p>
+
+      <h2 id="step-6">۰۶. دادن ابزارهای جمنای به همه ایجنت‌ها</h2>
+      <p><strong>در ۷۲ ساعت گذشته دو اتفاق افتاده که تغییر می‌دهد یک تیم نئونی به چه چیزهایی می‌تواند دسترسی داشته باشد.</strong></p>
+      <p>در ۲۳ نوامبر، Gemini API شروع به پذیرفتن ویدیو، صدا و اسناد به عنوان خروجی توابع (Function results) کرد. و در ۲۴ نوامبر، ابزار متن‌باز <code class="inline">gemini-api CLI</code> گوگل وایرال شد؛ پس الان ایجنت‌های Claude Code یا Codex شما هم می‌توانند کل مجموعه ابزارهای رسانه‌ای جمنای را از طریق ترمینال صدا بزنند.</p>
+
+      <div class="tweet-card">
+        <div class="tweet-header">
+          <div><span class="tweet-author">青山</span> <span class="tweet-handle">@lbang_2580</span> · ۲۴ نوامبر</div>
+          <a href="https://x.com/lbang_2580/status/2125129105603719203" target="_blank" rel="noopener">مشاهده پست در X</a>
+        </div>
+        <p>خداحافظ Antigravity ！！！😱😱</p>
+        <p>گوگل همین الان <code class="inline">gemini-api-cli</code> را متن‌باز کرد: تماماً به زبان Go، بدون وابستگی، تک‌فایل.</p>
+        <p>کارکردش در یک جمله: باعث می‌شود Claude Code و Codex شما بتوانند به راحتی جمنای را صدا بزنند.</p>
+        <p>تولید عکس، خواندن PDF، اجرای تحقیق در پس‌زمینه — همه فقط با یک خط دستور.</p>
+        <p>نه تعویض پنجره، نه تغییر کلاینت، نه توضیح دادن دوباره کانتکست. ابزارها بالاخره دارند با آدم‌ها سازگار می‌شوند 😤</p>
+        <figure>
+          <img src="images/img_16.jpg" alt="کارت گیت‌هاب پروژه google-gemini/gemini-api-cli" />
+          <figcaption><strong>GitHub - google-gemini/gemini-api-cli:</strong> یک CLI (آزمایشی) برای Gemini API</figcaption>
+        </figure>
+      </div>
+
+      <p>تیتر این توییت به شکل جالبی اشتباه است. موضوع خداحافظی با Antigravity نیست؛ موضوع این است که نیمه جمنایِ تیم شما دیگر مجبور نیست فقط داخل Antigravity زندگی کند.</p>
+
+      <p><strong>نصب <code class="inline">gemini-api</code> (نسخه v0.5.0، ۲۰ نوامبر):</strong></p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>Install gemini-api CLI</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre># macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
+# Windows PowerShell
+iwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex
+# or with Go
+go install github.com/google-gemini/gemini-api-cli/cmd/gemini-api@latest
+
+# store the key in your OS keychain, then check
+gemini-api configure --api-key "YOUR_API_KEY"
+gemini-api whoami
+gemini-api generate "Hello from my agent" --dry-run</pre>
+      </div>
+
+      <p><strong>به ایجنت خودتان یاد بدهید که این ابزار وجود دارد:</strong></p>
+      <p>این بخش را از README بردارید و داخل <code class="inline">AGENTS.md</code>، <code class="inline">CLAUDE.md</code> یا <code class="inline">.cursorrules</code> بچسبانید:</p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>Agent Instruction Snippet</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre>You have access to gemini-api through the shell.
+Use it to call Gemini models, generate or edit media, analyze files, or launch managed agents.
+1. Inspect --help or --usage to choose a command, and --schema when building a --body JSON payload.
+2. Preview API calls with --dry-run (or --dry-run --output-format json).
+3. For discrete JSON output or --jq filtering on streaming commands (generate, agent run, agent status --stream), pass --stream=false --output-format json (--background on agent run returns a single interaction without streaming unless --stream is passed).
+4. Capture returned file paths (from media commands) and interaction IDs (from agent/model runs) to continue multi-step tasks.</pre>
+      </div>
+
+      <p>این ابزار ذاتاً بدون وضعیت (Stateless) طراحی شده است. ایجنت شما مالک برنامه و کانتکست است؛ <code class="inline">gemini-api</code> فقط فراخوانی را انجام می‌دهد و یک مسیر فایل یا یک شناسه تعامل (Interaction ID) برمی‌گرداند.</p>
+      <p>دستورهایی که تیم شما بیشتر از همه استفاده خواهد کرد:</p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>Common gemini-api Commands</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre># background Deep Research, returns an ID immediately
+ID=$(gemini-api agent run "Research competing pricing pages for dev tools and cite sources" \
+  --agent deep-research-preview-04-2026 --background --jq '.id')
+gemini-api agent status "$ID" --stream=false --output-format json
+
+# read a PDF / compare screenshots
+gemini-api analyze --input product-brief.pdf "What should we build first, and why?" > plan.md
+gemini-api analyze --input before.png --input after.png "Summarize the visual design changes"
+
+# media: Nano Banana 2.1, Omni 1.2 Flash, 3.8 Flash TTS, Lyria
+gemini-api image "A friendly robot mascot, soft studio lighting" --out ./assets/mascot.jpg
+gemini-api video "A slow camera move through a sunlit workshop" --out ./assets/
+gemini-api tts "Welcome. Let's build something together." --out ./assets/welcome.wav
+gemini-api music "Warm ambient music for a product walkthrough" --out ./assets/</pre>
+      </div>
+
+      <h3>انتشار ۲۳ نوامبر: ابزارها می‌توانند ویدیو برگردانند</h3>
+
+      <div class="tweet-card">
+        <div class="tweet-header">
+          <div><span class="tweet-author">Philipp Schmid</span> <span class="tweet-handle">@_philschmid</span> · ۲۳ نوامبر</div>
+          <a href="https://x.com/_philschmid/status/2124929125974450503" target="_blank" rel="noopener">مشاهده پست در X</a>
+        </div>
+        <p>جمنای ۴ نئون حالا می‌تواند تکه‌های ویدیو و صدا را به صورت بومی از ابزارها یا زیرایجنت‌ها بخواند! امروز خروجی‌های تابع به شکل سند، صدا و ویدیو را در Gemini API منتشر می‌کنیم. 🚀</p>
+        <p>پشتیبانی از Function Calling حالا شامل همه مدالیتی‌های بومی است و استفاده از ابزار را به ورودی‌های بومی کاربر نزدیک‌تر می‌کند. <em>(ادامه در پست اصلی)</em></p>
+        <figure>
+          <img src="images/img_17.jpg" alt="پیش‌نمایش ویدیوی توییت فیلیپ اشمید" />
+          <figcaption>پیش‌نمایش ویدیوی قابلیت خروجی چندرسانه‌ای ابزارها (مدت ویدیو: ۰:۱۷)</figcaption>
+        </figure>
+      </div>
+
+      <p>پیش از این، یک ابزار فقط می‌توانست به نئون متن تحویل دهد. حالا یک زیرایجنت رابط کاربری (UI) می‌تواند یک باگ را به شکل فایل <code class="inline">mp4</code> ضبط کند و به عنوان نتیجه تابع برگرداند، و نئون به جای خواندنِ توصیفِ یک نفر دیگر، <strong>خودش کلیپ را تماشا کند</strong>.</p>
+
+      <figure>
+        <img src="images/img_18.png" alt="نمودار بازگرداندن ویدیو و صدا در خروجی ابزار" />
+        <figcaption>نحوه دریافت مستقیم فایل‌های چندرسانه‌ای توسط مدل در قالب خروجی ابزار</figcaption>
+      </figure>
+
+      <p>همین موضوع درباره فایل ضبط تماس، یک سند مشخصات <code class="inline">.docx</code> یا یک صفحه گسترده (Spreadsheet) صدق می‌کند. قانونی که باعث می‌شود درست کار کند این است: رسانه را <em>داخل</em> نتیجه ابزار نگه دارید. آن را به عنوان یک پیام جدید کاربر نفرستید، وگرنه زنجیره فراخوانی تابع (Function-call chain) را می‌شکنید.</p>
+
+      <h2 id="step-7">۰۷. ارائه تیم به عنوان کد با ADK</h2>
+      <p>Antigravity جایی است که تیم را برای خودتان اجرا می‌کنید. اما وقتی قرار است تیم برای افراد دیگر کار کند (یک بات اسلک، یک کار زمان‌بندی‌شده شبانه، یا یک API)، همان گراف را در <strong>ADK 2.0</strong> بازسازی می‌کنید و روی Cloud Run مستقر می‌سازید.</p>
+
+      <figure>
+        <img src="images/img_19.png" alt="معماری گراف تیم در ADK 2.0" />
+        <figcaption>ساختار گراف جریان کار در ADK 2.0</figcaption>
+      </figure>
+
+      <p>نقش مدل‌ها ثابت می‌ماند: نئون برنامه‌ریزی و تایید می‌کند، کارگرهای هیدروژن به صورت موازی پخش می‌شوند و یک یال شرطی (Conditional Edge) کارهای ردشده را به عقب برمی‌گرداند.</p>
+
+      <p><strong>کوچک‌ترین دست‌به‌دست کردن کاربردی: Interactions API</strong></p>
+      <p>مستقیم از راهنمای توسعه‌دهندگان نئون در گوگل: نئون برنامه را می‌ریزد، سپس هیدروژن از طریق <code class="inline">previous_interaction_id</code> همان رشته گفتگو را ادامه می‌دهد، بنابراین نیازی به ارسال دوباره کل برنامه نیست:</p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>Python · Interactions API</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre>from google import genai
+
+client = genai.Client(enterprise=True, project="PROJECT_ID", location="global")
+
+plan_turn = client.interactions.create(
+    model="gemini-4-neon",
+    input="Design a 3-step plan to migrate our REST order service to gRPC in Go.",
+    store=True,
+)
+exec_turn = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Implement step 1 (.proto service definition) from the plan.",
+    previous_interaction_id=plan_turn.id,
+)
+print(exec_turn.output_text)</pre>
+      </div>
+
+      <p><strong>گراف کامل: گردش‌کار ADK 2.0 (Workflow)</strong></p>
+      <p>گردش‌کارهای ADK 2.0 از یال‌های بین گره‌ها (Nodes) تشکیل شده‌اند. یک تاپل (Tuple) کار را بین شاخه‌ها پخش می‌کند، یک <code class="inline">JoinNode</code> منتظر تمام شاخه‌ها می‌ماند و دیکشنری خروجی را با نام گره‌ها به گره بعدی تحویل می‌دهد، و یک دیکشنری از مسیرها یال را شرطی می‌کند.</p>
+      <p>حلقه‌ها (Loops) تا زمانی که یالِ برگشت شرطی باشد مجاز هستند. این اسکلت تیم است که می‌توانید با نیاز خود تطبیق دهید (نام‌ها را با مستندات نسخه ADK خودتان چک کنید):</p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>Python · ADK 2.0 Workflow</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre>from pydantic import BaseModel
+from google.adk import Agent, Workflow, Event
+from google.adk.workflow import START, JoinNode
+from google.genai import types
+
+HIGH = types.GenerateContentConfig(thinking_config=types.ThinkingConfig(thinking_level="HIGH"))
+
+class Verdict(BaseModel):
+    accepted: bool
+    fixes: list[str]
+
+planner = Agent(name="planner", model="gemini-4-neon", generate_content_config=HIGH,
+    instruction="Split the request into api, ui and tests briefs. Each brief: owns / must not touch / done.")
+worker_api   = Agent(name="worker_api",   model="gemini-4-hydrogen", instruction="Do only the api brief.")
+worker_ui    = Agent(name="worker_ui",    model="gemini-4-hydrogen", instruction="Do only the ui brief.")
+worker_tests = Agent(name="worker_tests", model="gemini-4-hydrogen", instruction="Do only the tests brief.")
+join = JoinNode(name="join")
+verifier = Agent(name="verifier", model="gemini-4-neon", generate_content_config=HIGH,
+    output_schema=Verdict, instruction="Check every claim against the code. Reject anything unverified.")
+
+def check(node_input: Verdict):
+    yield Event(route="pass" if node_input.accepted else "revise")
+
+def respond(node_input):
+    return "Done. Summary for the user."
+
+root_agent = Workflow(
+    name="neon_team",
+    edges=[
+        (START, planner, (worker_api, worker_ui, worker_tests), join, verifier, check),
+        (check, {"pass": respond, "revise": planner}),
+    ],
+)</pre>
+      </div>
+
+      <p>درون یک Workflow، هر گره <code class="inline">Agent</code> به صورت پیش‌فرض روی <code class="inline">mode="single_turn"</code> قرار دارد، یعنی گفتگوی قبلی را نمی‌بیند.</p>
+      <p>این دقیقاً همانی است که برای کارگرها می‌خواهید: یک شرح وظیفه تمیز، بدون کانتکست اضافی و به‌جامانده. اگر ترجیح می‌دهید از داخل ADK مستقیماً یک ایجنت واقعی Antigravity را هدایت کنید، کلاس <code class="inline">AntigravityAgent</code> در <code class="inline">google.adk.labs.antigravity</code> وجود دارد.</p>
+
+      <h2 id="step-8">۰۸. تبدیل آن به یک استودیوی موشن دیزاین</h2>
+      <p>پربازدیدترین دموهای نئون در این هفته اپلیکیشن‌ها نبودند، بلکه <strong>ویدیوها</strong> بودند. و هر کدام از دموهای خوب، در واقع کد بود: یک فایل HTML تکی با Canvas، Three.js یا WebGL که فریم‌به‌فریم رندر شده بود.</p>
+
+      <figure>
+        <img src="images/img_20.jpg" alt="نمونه‌های موشن دیزاین ساخته‌شده با کد توسط نئون" />
+        <figcaption>موشن‌گرافیک‌ها و انیمیشن‌های ساخته‌شده با تک‌فایل HTML/Three.js</figcaption>
+      </figure>
+
+      <p>این باعث می‌شود موشن دیزاین یک کار ایده‌آل برای تیم هوش مصنوعی باشد، چون فیلمی که به شکل کد نوشته شود مثل کد قابل راستی‌آزمایی است: مدت زمان دقیق، هماهنگی کات‌ها با ضرب‌آهنگ (Beat)، و نداشتن بریدگی یا کلیپ صوتی.</p>
+
+      <p><strong>سازندگان این ویدیوها دقیقاً چه پرامپتی نوشتند؟</strong></p>
+      <ul>
+        <li><strong>@IshanJX (تلاش مضاعف):</strong> «یک شوریل (Showreel) موشن گرافیک ۱۵ ثانیه‌ای ۶۰ فریم‌برثانیه در یک فایل کد خالص (HTML/CSS/JS + WebGL/Canvas) بساز. بدون هیچ کتابخانه یا فایل خارجی. با تمام توان از حرکت‌های دوربین سه‌بعدی، تایپوگرافی پویا، شیدرهای رویه‌ای، ذرات فیزیکی و افکت‌های صوتی هماهنگ با ضرب‌آهنگ استفاده کن.»</li>
+        <li><strong>@atomtanstudio:</strong> «فقط با استفاده از کد، یک ویدیوی موشن گرافیک پویا برای معرفی Gemini 4 Neon به دنیا بساز... سنگ تمام بگذار. بدون فایل‌های خارجی.»</li>
+        <li><strong>@cfenghub</strong> از نئون خواست اول پرامپت خودش را بنویسد، و بعد فیلم را بسازد: یک آگهی تک‌صفحه‌ای با Three.js و GLSL، ۱۵ ثانیه، سبک روشن و پرنور (High-key) مخصوص رونمایی با گرادیان‌های جمنای. صفر ویرایش انسانی.</li>
+        <li><strong>@Jonathascosta89</strong> روی سطح <code class="inline">XHIGH</code> فقط پوشه پروژه‌اش را داد و گفت: «یک ویدیوی ارائه برای پروژه من بساز.» همین و بس.</li>
+      </ul>
+
+      <div class="tweet-card">
+        <div class="tweet-header">
+          <div><span class="tweet-author">AshutoshShrivastava</span> <span class="tweet-handle">@ai_for_success</span> · ۱۹ نوامبر</div>
+          <a href="https://x.com/ai_for_success/status/2123467103110078747" target="_blank" rel="noopener">مشاهده پست در X</a>
+        </div>
+        <p>Gemini 4 Neon دیوانه‌کننده است 🔥🔥</p>
+        <p>من فقط یک تصویر ثابت تکی بهش دادم و ازش خواستم با Three.js انیمیشنش کند. هیچ چیز دیگری نگفتم.</p>
+        <p>خودش به تنهایی مدل Depth Anything V2 Large را از Hugging Face دانلود کرد، آن را به صورت محلی روی مک من اجرا کرد تا نقشه عمق (Depth Map) بسازد، تصویر را به لایه‌ها برش داد و ... <em>(ادامه در پست اصلی)</em></p>
+        <figure>
+          <img src="images/img_21.jpg" alt="پیش‌نمایش ویدیوی صحنه بارانی ساخته‌شده با عمق‌سنجی خودکار" />
+          <figcaption>پیش‌نمایش ویدیوی توییت AshutoshShrivastava (مدت ویدیو: ۰:۴۸)</figcaption>
+        </figure>
+      </div>
+
+      <p>آن صحنه بارانی دقیقاً همان الگویی است که باید کپی کنید. هیچ‌کس به نئون نگفت برود یک مدل تشخیص عمق دانلود کند.</p>
+      <p>خودش تشخیص داد که تصویر به عمق نیاز دارد، Depth Anything V2 Large را گرفت، روی سیستم محلی اجرا کرد و لایه‌ها را ساخت. به یک تیم هدف و یک Verifier بدهید، خودش ابزارهای موردنیازش را می‌سازد.</p>
+
+      <div class="tweet-card">
+        <div class="tweet-header">
+          <div><span class="tweet-author">のえる｜AI動画クリエイター</span> <span class="tweet-handle">@noel_ai_lab</span> · ۱۹ نوامبر</div>
+          <a href="https://x.com/noel_ai_lab/status/2123402376627499168" target="_blank" rel="noopener">مشاهده پست در X</a>
+        </div>
+        <p>نتیجه اینکه به Gemini 4 Neon گفتم «توضیح ۳ مدل را در قالب یک ویدیوی موشن گرافیک بساز» و همه‌چیز را به خودش سپردم.</p>
+        <p>در همان تلاش اول تا این حد شکل و شمایل خوبی می‌گیرد. می‌گیرد ولی... چطور بگویم، حس می‌کنم این نوع ویدیوها کمی «سلیقه/حس هنری» کم دارند (خنده). وقتی رنگ را مشخص نکنی، معمولاً همچین حال‌وهوایی درمی‌آید.</p>
+        <div class="media-pair">
+          <figure>
+            <img src="images/img_22.jpg" alt="ویدیوی ۱ توییت Noel AI Lab" />
+            <figcaption>پیش‌نمایش ویدیو ۱ (۰:۱۶)</figcaption>
+          </figure>
+          <figure>
+            <img src="images/img_23.jpg" alt="ویدیوی ۲ توییت Noel AI Lab" />
+            <figcaption>پیش‌نمایش ویدیو ۲ (۰:۱۶)</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <p>گلایه نوئل منصفانه است، و این یک مشکل در تعریف «شرح وظیفه» (Brief) است. نئون وقتی رنگی به آن ندهید، سراغ گرادیان‌های پیش‌فرض خودش می‌رود. کدهای رنگ برند و زمان‌بندی ضرب‌آهنگ‌ها را در Brief بگذارید تا «سلیقه» برگردد.</p>
+
+      <p><strong>خط لوله تولید (Pipeline):</strong></p>
+
+      <figure>
+        <img src="images/img_24.png" alt="خط لوله تولید موشن گرافیک با Swarm" />
+        <figcaption>مراحل خط لوله تولید ویدیو با تیم Swarm</figcaption>
+      </figure>
+
+      <p>در قالب Swarm، شکل کار این‌گونه است. ابتدا شرح پروژه را در <code class="inline">film/brief.md</code> ذخیره کنید:</p>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>/swarm Motion Design Studio Prompt</span>
+          <button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button>
+        </div>
+<pre>/swarm Make a 20-second launch film for this repo from film/brief.md.
+Workers:
+(1) @film writes film/film.html: one file, Canvas + Three.js, no external assets,
+    exposes window.seek(t) so frames can be rendered deterministically.
+(2) @copy writes film/script.md: 4 lines of voiceover, max 9 words each, timed to the beats in the brief.
+(3) @sound runs: gemini-api tts -f film/script.md --voice-prompt "calm, warm narrator" --out film/vo.wav
+    and gemini-api music "minimal pulse, 120 bpm, 20 seconds" --out film/
+(4) @render uses Playwright to call seek(t) at 60 fps, then ffmpeg to mux frames + vo + music into film/out.mp4.
+Verifier on a different model: duration 20.0s ±0.2s, every cut lands on a beat in the brief,
+brand colors only from brief.md, audio peak below -1 dBFS. Reject with the scene number, not "make it better".</pre>
+      </div>
+      <div class="prompt-translation">
+        <strong>شرح کار کارگرها در این پرامپت:</strong> (۱) <code class="inline">@film</code> تک‌فایل <code class="inline">film.html</code> را با تابع <code class="inline">window.seek(t)</code> برای رندر قطعی فریم‌ها می‌سازد؛ (۲) <code class="inline">@copy</code> ۴ خط نریشن حداکثر ۹ کلمه‌ای هماهنگ با ضرب‌آهنگ می‌نویسد؛ (۳) <code class="inline">@sound</code> صدا و موسیقی پس‌زمینه را با <code class="inline">gemini-api</code> تولید می‌کند؛ (۴) <code class="inline">@render</code> با Playwright فریم‌ها را با سرعت ۶۰ فریم‌برثانیه می‌گیرد و با <code class="inline">ffmpeg</code> به همراه صدا و موسیقی در <code class="inline">out.mp4</code> ترکیب می‌کند. و Verifier با مدل متفاوت چک می‌کند مدت دقیقاً ۲۰ ثانیه (±۰.۲ ثانیه) باشد، همه کات‌ها روی ضرب‌آهنگ باشند، فقط از رنگ‌های برند استفاده شده باشد، اوج صدا زیر <code class="inline">-1 dBFS</code> باشد و اگر ایرادی بود شماره صحنه را برای رد کردن اعلام کند، نه جملات کلی مثل «بهترش کن».
+      </div>
+
+      <h2 id="prompts">بسته ۹ پرامپت آماده (Prompt pack)</h2>
+      <p>تمام پرامپت‌های بالا به علاوه مواردی که همیشه در فایل نمونه‌هایم نگه می‌دارم. بخش‌های داخل علامت <code class="inline">&lt;&gt;</code> را با مقادیر خودتان پر کنید.</p>
+
+      <div class="prompt-card">
+        <div class="prompt-title">۱ · شروع کار با Orchestrator</div>
+        <p>اولین پیام در هر مخزن کد جدید. قبل از اینکه به چیزی دست بخورد، نقشه پروژه را می‌گیرد.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>Prompt 1</span><button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button></div>
+<pre>Read AGENTS.md and the repo. Don't edit anything yet.
+Give me: (1) a 10-line map of the codebase, (2) the 3 riskiest files and why, with paths and line numbers,
+(3) which commands prove the project works. Then propose how you would split &lt;goal&gt; into 2-4 worker tracks
+with owned paths, forbidden paths and a done condition for each.</pre>
+        </div>
+        <div class="prompt-translation"><strong>معنی:</strong> <code class="inline">AGENTS.md</code> و مخزن را بخوان اما هنوز چیزی ویرایش نکن. بده: (۱) نقشه ۱۰ خطی کل کدبیس، (۲) ۳ فایل پرریسک‌تر با دلیل، مسیر و شماره خط، (۳) دستوراتی که سالم بودن پروژه را ثابت می‌کنند. سپس پیشنهاد بده چگونه هدف را به ۲ تا ۴ مسیر کاری با مسیرهای مجاز، مسیرهای ممنوع و شرط پایان تقسیم می‌کنی.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-title">۲ · سوارم ممیزی فقط‌خواندنی (Read-only audit swarm)</div>
+        <div class="code-wrap">
+          <div class="code-head"><span>Prompt 2</span><button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button></div>
+<pre>/swarm Audit &lt;N&gt; areas of &lt;repo&gt; with separate read-only workers:
+(1) &lt;files&gt; for &lt;problem&gt;, (2) &lt;files&gt; for &lt;problem&gt;, (3) &lt;files&gt; for &lt;problem&gt;.
+Every finding needs a repo-relative path and 1-based line number.
+Have a verifier on a different model cross-check every path and line, then post one ranked summary.</pre>
+        </div>
+        <div class="prompt-translation"><strong>معنی:</strong> بررسی چند بخش مجزا از مخزن با کارگرهای فقط‌خواندنی که هر یافته باید مسیر نسبی و شماره خط دقیق داشته باشد و توسط Verifier با مدل متفاوت کنترل و در نهایت رتبه‌بندی شود.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-title">۳ · سوارم ساخت قابلیت با مالکیت مشخص</div>
+        <div class="code-wrap">
+          <div class="code-head"><span>Prompt 3</span><button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button></div>
+<pre>/swarm Build &lt;feature&gt;. One worker per track:
+@api owns &lt;paths&gt;, @ui owns &lt;paths&gt;, @tests owns &lt;paths&gt;. Nobody edits &lt;shared files&gt; without asking @coordinator.
+Done = &lt;test command&gt; and &lt;typecheck command&gt; pass.
+Verifier on a different model reads every diff and reruns both commands before accepting.</pre>
+        </div>
+        <div class="prompt-translation"><strong>معنی:</strong> ساخت یک قابلیت جدید با تقسیم مالکیت بین <code class="inline">@api</code>، <code class="inline">@ui</code> و <code class="inline">@tests</code>، ممنوعیت دست زدن به فایل‌های مشترک بدون اجازه هماهنگ‌کننده، و بررسی تمام تغییرات و اجرای مجدد تست و تایپ‌چک توسط Verifier قبل از پذیرش.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-title">۴ · پرامپت سیستمی تاییدکننده (Verifier)</div>
+        <p>نسخه کوتاه‌شده‌ی بدنه پرامپت قدم ۳، قابل استفاده در هر محیطی.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>Prompt 4</span><button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button></div>
+<pre>You review, you never edit. Open every cited path. Re-run every command claimed to pass.
+Reject any number without a command or file behind it. Reply "[accepted]" or "[rejected]" + numbered fixes
+naming the file and line. Never write "looks good".</pre>
+        </div>
+        <div class="prompt-translation"><strong>معنی:</strong> فقط بازبینی کن و هرگز ویرایش نکن؛ مسیرها و دستورات ادعاشده را بررسی و اجرا کن؛ هر عدد بدون سند را رد کن؛ با <code class="inline">[accepted]</code> یا <code class="inline">[rejected]</code> همراه با فایل و شماره خط پاسخ بده و هرگز عبارت کلی «خوب به نظر می‌رسد» ننویس.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-title">۵ · شرح وظیفه کارگر (Worker brief)</div>
+        <div class="code-wrap">
+          <div class="code-head"><span>Prompt 5</span><button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button></div>
+<pre>You are @&lt;name&gt;. You own: &lt;paths&gt;. You must not touch: &lt;paths&gt;.
+Task: &lt;one sentence&gt;. Done when: &lt;command&gt; passes and &lt;observable result&gt;.
+When finished, post "@verifier [done]" with: files changed, commands run with last 10 lines of output,
+anything you could not verify marked "not measured". If blocked for more than 2 attempts, tag @coordinator.</pre>
+        </div>
+        <div class="prompt-translation"><strong>معنی:</strong> تعیین نام، مسیرهای مجاز و ممنوع، تعریف تک‌جمله‌ای کار، شرط پایان، فرمت گزارش به <code class="inline">@verifier</code> با ذکر ۱۰ خط آخر خروجی دستورات، علامت زدن موارد بررسی‌نشده با <code class="inline">not measured</code>، و تگ کردن <code class="inline">@coordinator</code> اگر بیش از ۲ تلاش با مانع روبرو شد.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-title">۶ · دیباگ عمیق (Deep debugging)</div>
+        <p>برای یک باگ سرسخت تکی، نه یک Swarm. این دقیقاً ساختار شکار باگ VPS تئو بود؛ جایی که نئون متوجه شد ۳.۸ ثانیه از ۶.۳ ثانیه تاخیر worktree به خاطر فرمت دیسکی بوده که برای درایوهای چرخشی (HDD) تنظیم شده بود و تئو سه هفته متوجهش نشده بود.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>Prompt 6</span><button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button></div>
+<pre>&lt;symptom with exact numbers&gt; happens on &lt;machine&gt;, not on &lt;other machine&gt;.
+Measure before you theorize: time each stage, show me the table, then rank causes by measured share of the delay.
+Check the boring layers too (disk format, mount options, DNS, CPU governor). No fix until the cause is measured.</pre>
+        </div>
+        <div class="prompt-translation"><strong>معنی:</strong> این نشانه با این اعداد دقیق روی این سیستم رخ می‌دهد و روی سیستم دیگر نه. قبل از نظریه‌پردازی اندازه‌گیری کن: زمان هر مرحله را بسنج، جدول نشان بده، علت‌ها را بر اساس سهم واقعی در تاخیر رتبه‌بندی کن. لایه‌های خسته‌کننده (فرمت دیسک، تنظیمات Mount، DNS، تنظیم‌کننده پردازنده) را هم چک کن. تا علت اندازه‌گیری نشده هیچ اصلاحی نزن.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-title">۷ · صفحه فرود (Landing page) با ابزارهای رسانه‌ای جمنای</div>
+        <p>مثال خود README ابزار <code class="inline">gemini-api</code> است و در هر ایجنتی که بلوک قدم ۶ را در <code class="inline">AGENTS.md</code> خوانده باشد کار می‌کند.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>Prompt 7</span><button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button></div>
+<pre>Build a landing page for this app. Use Gemini to create a mascot image and a welcome voiceover,
+and launch a managed research agent to investigate competing products.
+Incorporate the assets and findings into the page.</pre>
+        </div>
+        <div class="prompt-translation"><strong>معنی:</strong> برای این اپ یک لندینگ‌پیج بساز. از جمنای برای ساخت تصویر مسکات و صدای خوشامدگویی استفاده کن، یک ایجنت تحقیقاتی برای بررسی رقبا اجرا کن، و فایل‌ها و یافته‌ها را در صفحه ادغام کن.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-title">۸ · فیلم موشن گرافیک از روی یک Brief</div>
+        <div class="code-wrap">
+          <div class="code-head"><span>Prompt 8</span><button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button></div>
+<pre>Write film/film.html: a &lt;duration&gt;s motion graphics film about &lt;subject&gt;, 1920x1080, 60 fps.
+One file, Canvas + Three.js only, no external assets. Colors only from: &lt;hex list&gt;. Fonts: &lt;font&gt;.
+Beats at: &lt;0.0, 2.4, 4.8 ...&gt; seconds; every cut lands on a beat.
+Expose window.seek(t) that renders the exact frame at time t. Add a 2-line comment per scene with its time range.</pre>
+        </div>
+        <div class="prompt-translation"><strong>معنی:</strong> ساخت یک فایل <code class="inline">film/film.html</code> با ابعاد ۱۹۲۰×۱۰۸۰ و ۶۰ فریم‌برثانیه، تک‌فایل فقط با Canvas + Three.js بدون فایل خارجی، محدود به رنگ‌ها و فونت‌های مشخص، منطبق با ضرب‌آهنگ‌های ثانیه‌ای و دارای تابع <code class="inline">window.seek(t)</code> و کامنت دوخطی برای هر صحنه.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-title">۹ · یک‌بار خواندن نتیجه نهایی</div>
+        <div class="code-wrap">
+          <div class="code-head"><span>Prompt 9</span><button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button></div>
+<pre>Summarize this run for someone who saw none of it: what changed (files + one line each), what was verified
+and how, what was rejected and why, what is still unverified, and the one thing I should check by hand.
+Max 15 lines. No adjectives.</pre>
+        </div>
+        <div class="prompt-translation"><strong>معنی:</strong> این اجرا را برای کسی که هیچ‌چیزش را ندیده خلاصه کن: چه فایل‌هایی تغییر کردند (هرکدام یک خط)، چه چیزی و چگونه تایید شد، چه چیزی و چرا رد شد، چه چیزی هنوز تایید نشده، و آن یک موردی که من باید دستی چکش کنم چیست. حداکثر ۱۵ خط. بدون صفت‌های توصیفی اضافی.</div>
+      </div>
+
+      <h3 id="costs">هزینه واقعی چقدر می‌شود؟</h3>
+      <p>دو روش پرداخت وجود دارد و رفتار آن‌ها کاملاً با هم فرق می‌کند:</p>
+      <ul>
+        <li><strong>اشتراکی (اپ Antigravity، agy، T3 Code):</strong> اشتراک Google AI Pro ماهانه <strong>۱۹.۹۹ دلار</strong> است. پلن ثابت، توکن‌های تفکر (Thinking tokens) را در خود جذب می‌کند؛ به همین خاطر سطح <code class="inline">xhigh</code> آنجا رایگان به نظر می‌رسد. اما رایگان نیست: یک Swarm بین <strong>۴ تا ۵ برابر</strong> یک ایجنت تکی سهمیه مصرف می‌کند و ممکن است وسط کار سهمیه‌تان تمام شود.</li>
+        <li><strong>Gemini 4 Neon (در API):</strong> ورودی <strong>۳.۰۰ دلار</strong>، خروجی <strong>۱۵.۰۰ دلار</strong> به ازای هر ۱ میلیون توکن، و ورودی کش‌شده (Cached) <strong>۰.۱۵ دلار</strong> (۹۵٪ تخفیف). کش خودکار (Implicit caching) روی پرامپت‌های ۴٬۰۹۶ توکن به بالا فعال می‌شود؛ پس <code class="inline">AGENTS.md</code> و شرح وظایف‌ها را در بالای پرامپت و ثابت نگه دارید.</li>
+        <li><strong>Gemini 4 Hydrogen (در API):</strong> ورودی <strong>۱.۵۰ دلار</strong>، خروجی <strong>۷.۵۰ دلار</strong>، کش‌شده <strong>۰.۰۷۵ دلار</strong>. مناسب برای کارگرها.</li>
+        <li><strong>Gemini 4 Carbon (در API):</strong> قیمت معرفی <strong>۲ دلار / ۱۰ دلار</strong> تا ۳۰ نوامبر، و سپس <strong>۴ دلار / ۲۰ دلار</strong> از ۱ دسامبر. اگر این ماه روی Carbon نمونه‌سازی کرده‌اید، هفته آینده صورتحسابتان را دوباره چک کنید.</li>
+      </ul>
+
+      <figure>
+        <img src="images/img_25.jpg" alt="جدول مقایسه قیمت مدل‌های جمنای ۴" />
+        <figcaption>مقایسه تعرفه توکن‌های ورودی، خروجی و کش‌شده مدل‌های خانواده Gemini 4</figcaption>
+      </figure>
+
+      <p>قیمت به ازای هر توکن درباره قیمت واقعی «به ازای هر پاسخ» دروغ می‌گوید! نئون خیلی زیاد فکر می‌کند: در بنچمارک SimpleBench، به طور میانگین <strong>۲٬۳۸۵ توکن خروجی</strong> به ازای هر سوال تولید کرد در حالی که Opus 5.5 فقط <strong>۵۷۵ توکن</strong> تولید کرد. بنابراین یک اجرای کامل روی نئون <strong>۷.۹۹ دلار</strong> هزینه برداشت در مقابل <strong>۲.۷۴ دلار</strong> روی Opus 5.5، با اینکه قیمت لیست نئون پایین‌تر است.</p>
+
+      <figure>
+        <img src="images/img_26.png" alt="مقایسه هزینه واقعی هر اجرا بین نئون، Opus 5.5 و Carbon" />
+        <figcaption>مقایسه هزینه واقعی به ازای هر تسک در برابر قیمت هر توکن</figcaption>
+      </figure>
+
+      <p>این در عمل یعنی چه؟ نئون را روی <code class="inline">High</code> برای برنامه‌ریزی و بازبینی اجرا کنید — جایی که توکن‌ها قدرت قضاوت می‌خرند — حجم کار را روی <code class="inline">Hydrogen</code> بگذارید، و <code class="inline">xhigh</code> را نگه دارید برای شبی که جایی گیر کرده‌اید.</p>
+      <p>این دقیقاً همان تقسیمی است که آمار خود گوگل هم به آن اشاره دارد: روی سطح <code class="inline">High</code>، نئون به ازای هر تسک ۳۲٪ ارزان‌تر از Carbon تمام می‌شود.</p>
+
+      <h2 id="first-evening">برنامه اولین شب شما</h2>
+      <ol>
+        <li><strong>۱۵ دقیقه:</strong> <code class="inline">agy</code> یا اپلیکیشن را نصب کنید، وارد شوید و <code class="inline">Orchestrator · Neon High</code> را انتخاب کنید.</li>
+        <li><strong>۱۰ دقیقه:</strong> پرامپت شماره ۱ را روی مخزن اصلی خودتان اجرا کنید و نقشه‌ای که برمی‌گرداند را بخوانید.</li>
+        <li><strong>۲۵ دقیقه:</strong> فایل <code class="inline">AGENTS.md</code> را با دستورات، مالکیت مسیرها و تعریف «Done means» بنویسید، به همراه <code class="inline">.agents/agents/verifier.md</code>.</li>
+        <li><strong>۳۰ دقیقه:</strong> یک <code class="inline">/swarm</code> ممیزی فقط‌خواندنی با سه مسیر اجرا کنید. فقط خلاصه نهایی را بخوانید و دو یافته را دستی چک کنید.</li>
+        <li><strong>۱۵ دقیقه:</strong> <code class="inline">gemini-api</code> را نصب کنید، بلوک متن <code class="inline">AGENTS.md</code> را بچسبانید و از ایجنت همیشگی‌تان یک گزارش Deep Research درباره یکی از رقبا بخواهید.</li>
+        <li><strong>۱۰ دقیقه:</strong> یکی از یافته‌های ممیزی را انتخاب کنید و اولین سوارمِ کُدنویس (Writing swarm) خودتان را با یک Verifier روی مدل متفاوت رویش اجرا کنید.</li>
+      </ol>
+
+      <h2>جمع‌بندی: پرامپت‌نویسی حالا یعنی «استخدام و چیدن تیم»</h2>
+      <p>تفاوت بین <strong>۱۲.۸٪</strong> و <strong>۳۹.۰٪</strong> روی یک مدل واحد، در ساختار چارچوب (Harness) بود. تفاوت بین <strong>۷ روز</strong> و <strong>۱۰ ساعت</strong>ِ تئو، داشتن یک تیم با هدف مشخص بود. تفاوت بین خلاصه دقیق فلاویو و یک گزارش اشتباهِ پر از اعتمادبه‌نفس، وجود یک Verifier بود که شماره خط‌ها را چک کرد.</p>
+      <p>حرفه‌ای شدن با نئون قبلاً یعنی نوشتن یک پرامپت بهتر. از این هفته، یعنی نوشتن یک چارت سازمانی بهتر: چه کسی برنامه‌ریزی می‌کند، چه کسی تایپ می‌کند، چه کسی بررسی می‌کند و تعریف «اتمام کار» چیست.</p>
+
+      <div class="callout" style="text-align:center; font-weight:700; font-size:17px;">
+        بگذارید Neon تصمیم بگیرد. بگذارید Hydrogen تایپ کند. بگذارید یک غریبه بررسی کند.
+      </div>
+
+      <div class="author-footer">
+        <div>
+          <strong>Movez</strong> (<a href="https://x.com/0xMovez" target="_blank" rel="noopener" class="ltr">@0xMovez</a>)<br/>
+          <span style="font-size:14px; color:var(--text-muted);">Content creator | AI researcher &amp; agentic builder | CEO <span class="ltr">@beyond_xai</span></span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a class="action-pill" href="https://github.com/latifii/articles-fa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="color: #eab308;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>Star در گیت‌هاب</span>
+          </a>
+          <a class="btn" href="https://x.com/0xMovez/article/2125577359269019791" target="_blank" rel="noopener">مطالعه نسخه اصلی انگلیسی</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">لینک مقاله کپی شد ✓</div>
+
+  <script>
+    function copyCode(btn) {
+      const pre = btn.closest('.code-wrap').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'کپی شد ✓';
+        setTimeout(() => btn.textContent = old, 1600);
+      });
+    }
+
+    const themeBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('articles_fa_theme') || localStorage.getItem('neon_article_theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('articles_fa_theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('articles_fa_theme', 'dark');
+      }
+    });
+
+    const progressEl = document.getElementById('readProgress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progressEl.style.width = pct + '%';
+    }, { passive: true });
+
+    const pageUrl = window.location.href.split('#')[0];
+    const pageTitle = 'جمنای ۴ نئون: ساخت یک تیم ایجنت هوش مصنوعی در ۸ قدم — ترجمه فارسی';
+    document.getElementById('shareX').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(pageTitle)}&url=${encodeURIComponent(pageUrl)}`;
+    document.getElementById('shareTelegram').href = `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(pageTitle)}`;
+    document.getElementById('shareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(pageTitle + '\n' + pageUrl)}`;
+
+    const shareBtn = document.getElementById('shareBtn');
+    const sharePopover = document.getElementById('sharePopover');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    shareBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sharePopover.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.share-menu-wrap')) {
+        sharePopover.classList.remove('open');
+      }
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pageUrl);
+        showToast('لینک مقاله کپی شد ✓');
+      } catch {
+        showToast('امکان کپی خودکار نبود');
+      }
+      sharePopover.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
