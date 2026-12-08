@@ -844,8 +844,8 @@
       <p><strong>در این مقاله دقیقاً به شما نشان می‌دهم چگونه این کار را انجام دهید:</strong></p>
       <ul>
         <li>۴ روش دسترسی به نئون، از جمله پلن ۱۹.۹۹ دلاری و مسیر کلید API برای اکانت‌های Workspace</li>
-        <li>تنظیم <code class="inline">Orchestrator</code> که نئون را با ایجنت‌های کارگر (Workers) با نصف قیمت جفت می‌کند</li>
-        <li>نوشتن کل تیم هوش مصنوعی در یک پوشه: برنامه‌ریز (Planner)، کارگرها (Workers) و تاییدکننده (Verifier)</li>
+        <li>تنظیم <code class="inline">Orchestrator</code> که نئون را با ایجنت‌های workers با نصف قیمت جفت می‌کند</li>
+        <li>نوشتن کل تیم هوش مصنوعی در یک پوشه: برنامه‌ریز (Planner)، workers و تاییدکننده (Verifier)</li>
         <li>پرامپت <code class="inline">/swarm</code> که تاییدکننده‌اش پیش از نهایی‌شدن، ۲ یافته اشتباه را شکار کرد</li>
         <li>جدیدترین ابزارهای جمنای (ویدیو، صدا و اسناد به عنوان خروجی ابزار که ۲۳ نوامبر منتشر شد) داخل Claude Code و Codex</li>
         <li>پیاده‌سازی همین تیم در قالب کد با ADK، و ساخت یک استودیوی موشن دیزاین روی آن</li>
@@ -877,14 +877,14 @@
 
       <figure>
         <img src="images/img_03.jpg" alt="نمودار کامل تیم نئون" />
-        <figcaption>تیم کامل. شماره‌ها ترتیب یک اجرا را نشان می‌دهند: ورود پرامپت (۱)، ارسال شرح وظایف به کارگرها (۲)، گزارش کارگرها به تاییدکننده (۳)، ابزارهای درخواستی در لحظه (۴)، نتیجه تاییدشده (۵)، بازگشت به شما (۶).</figcaption>
+        <figcaption>تیم کامل. شماره‌ها ترتیب یک اجرا را نشان می‌دهند: ورود پرامپت (۱)، ارسال شرح وظایف به workers (۲)، گزارش workers به تاییدکننده (۳)، ابزارهای درخواستی در لحظه (۴)، نتیجه تاییدشده (۵)، بازگشت به شما (۶).</figcaption>
       </figure>
 
       <p>جایگاه‌ها و نقش‌ها در این تیم عبارت‌اند از:</p>
       <ul>
-        <li><strong>Gemini 4 Neon (سطح High):</strong> مخزن کد (Repo) را می‌خواند، شرح وظایف (Brief) می‌نویسد، وقتی کارگری گیر کرد برنامه را اصلاح می‌کند و تایید نهایی می‌دهد.</li>
+        <li><strong>Gemini 4 Neon (سطح High):</strong> مخزن کد (Repo) را می‌خواند، شرح وظایف (Brief) می‌نویسد، وقتی یکی از workers گیر کرد برنامه را اصلاح می‌کند و تایید نهایی می‌دهد.</li>
         <li><strong>Gemini 4 Hydrogen:</strong> هر کدام یک کار محدود و مشخص دارند، کپی کاری خودشان را دارند و تا زمانی که صدا زده نشوند (Mention)، بدون مصرف توکن در حالت خواب می‌مانند.</li>
-        <li><strong>یک مدل متفاوت با کانتکست تازه (Verifier):</strong> مسیر فایل‌ها، شماره خط‌ها و تست‌ها را بررسی می‌کند. دلیل استفاده از یک مدل متفاوت این است که نقاط کورِ مشترک با کارگرها نداشته باشد.</li>
+        <li><strong>یک مدل متفاوت با کانتکست تازه (Verifier):</strong> مسیر فایل‌ها، شماره خط‌ها و تست‌ها را بررسی می‌کند. دلیل استفاده از یک مدل متفاوت این است که نقاط کورِ مشترک با workers نداشته باشد.</li>
         <li><strong>gemini-api CLI:</strong> تحقیق عمیق (Deep Research)، ساخت تصویر، ویدیو، صدا و موسیقی. هر ایجنتی که به ترمینال/شل دسترسی داشته باشد می‌تواند آن را صدا بزند.</li>
       </ul>
 
@@ -900,8 +900,8 @@
       <p>اپلیکیشن دسکتاپ ساده‌ترین جا برای دیدن یک Swarm است. نسخه CLI هم همانی است که روی سرور یا از طریق SSH نیاز خواهید داشت.</p>
 
       <figure>
-        <img src="images/img_04.jpg" alt="نصب، بررسی نسخه و هدر نشست با انتخاب Orchestrator" />
-        <figcaption>نصب، بررسی نسخه و هدر نشست در حالت انتخاب‌شده روی Orchestrator (برگرفته از مستندات Antigravity CLI).</figcaption>
+        <img src="images/img_04.jpg" alt="نصب، بررسی نسخه و هدر session با انتخاب Orchestrator" />
+        <figcaption>نصب، بررسی نسخه و هدر session در حالت انتخاب‌شده روی Orchestrator (برگرفته از مستندات Antigravity CLI).</figcaption>
       </figure>
 
       <p>نصب CLI در هر دو سیستم دو دقیقه زمان می‌برد:</p>
@@ -974,7 +974,7 @@ agy   # هدر اکنون باید عبارت "Gemini API key" را نشان د�
         <figcaption>انتخاب Orchestrator در بخش انتخاب مدل</figcaption>
       </figure>
 
-      <p>حالت Orchestrator دو مدل را در یک نشست کنار هم اجرا می‌کند: <strong>نئون</strong> به عنوان برنامه‌ریز و <strong>هیدروژن</strong> به عنوان مجری. هر زمان هیدروژن به مشکل یا اصطکاک بخورد، کنترل را به نئون برمی‌گرداند تا وضعیت را بررسی کند، برنامه را اصلاح کند و دوباره ادامه دهد.</p>
+      <p>حالت Orchestrator دو مدل را در یک session کنار هم اجرا می‌کند: <strong>نئون</strong> به عنوان برنامه‌ریز و <strong>هیدروژن</strong> به عنوان مجری. هر زمان هیدروژن به مشکل یا اصطکاک بخورد، کنترل را به نئون برمی‌گرداند تا وضعیت را بررسی کند، برنامه را اصلاح کند و دوباره ادامه دهد.</p>
       <p>به این ترتیب، در تصمیم‌گیری‌ها از قدرت قضاوت نئون استفاده می‌کنید و برای تایپ کدها و کارهای سنگین اجرایی هزینه هیدروژن را می‌پردازید.</p>
 
       <p><strong>تنظیم زوج مدل‌ها:</strong></p>
@@ -1039,7 +1039,7 @@ agy   # هدر اکنون باید عبارت "Gemini API key" را نشان د�
       <p>Antigravity یک لایه به عمق پوشه‌ها را اسکن می‌کند. یک زیرایجنت می‌تواند در مسیر <code class="inline">.agents/agents/&lt;name&gt;/agent.md</code> هم قرار بگیرد اگر فایل‌های کمکی کنار خودش نیاز داشته باشد.</p>
 
       <p><strong>فایل <code class="inline">AGENTS.md</code> را برای یک تیم بنویسید، نه برای یک نفر:</strong></p>
-      <p>سیستم Swarm شرح وظایف‌ها (Briefs) را در سه بخش می‌فرستد: کارگر مالک چه چیزی است، به چه چیزهایی نباید دست بزند، و چه زمانی کارش تمام‌شده (Done) حساب می‌شود.</p>
+      <p>سیستم Swarm شرح وظایف‌ها (Briefs) را در سه بخش می‌فرستد: workers مالک چه چیزی هستند، به چه چیزهایی نباید دست بزنند، و چه زمانی کارشان تمام‌شده (Done) حساب می‌شود.</p>
       <p>قوانین خود را دقیقاً با همین قالب بنویسید تا هر شرح وظیفه‌ای به صورت خودکار آن‌ها را به ارث ببرد.</p>
 
       <div class="code-wrap">
@@ -1106,9 +1106,9 @@ For each report you receive:
 3. Flag any number that has no command or file behind it.
 Only post "[accepted]" when all three hold. Otherwise post "[rejected]" with a numbered list of fixes.</pre>
       </div>
-      <p>دستورالعمل این Verifier می‌گوید: «تو فقط بازبینی می‌کنی، هرگز ویرایش نمی‌کنی. برای هر گزارش: ۱) تک‌تک مسیرهای ارجاع‌شده را باز کن و اگر مسیر یا شماره خط اشتباه بود مغایرت دقیق را به نویسنده بگو. ۲) دستوراتی که کارگر ادعا کرده پاس شده‌اند را دوباره اجرا کن و ۲۰ خط آخر خروجی را بچسبان. ۳) هر عددی که پشتش دستور یا فایل نباشد را علامت بزن. فقط وقتی هر سه درست بود بنویس <code class="inline">[accepted]</code>؛ در غیر این صورت <code class="inline">[rejected]</code> را با فهرست شماره‌دار اصلاحات بفرست.»</p>
+      <p>دستورالعمل این Verifier می‌گوید: «تو فقط بازبینی می‌کنی، هرگز ویرایش نمی‌کنی. برای هر گزارش: ۱) تک‌تک مسیرهای ارجاع‌شده را باز کن و اگر مسیر یا شماره خط اشتباه بود مغایرت دقیق را به نویسنده بگو. ۲) دستوراتی که workers ادعا کرده پاس شده‌اند را دوباره اجرا کن و ۲۰ خط آخر خروجی را بچسبان. ۳) هر عددی که پشتش دستور یا فایل نباشد را علامت بزن. فقط وقتی هر سه درست بود بنویس <code class="inline">[accepted]</code>؛ در غیر این صورت <code class="inline">[rejected]</code> را با فهرست شماره‌دار اصلاحات بفرست.»</p>
 
-      <p>سایر فیلدهای کاربردی که خوب است بشناسید: <code class="inline">mainAgent</code> و <code class="inline">subagent</code> (جایی که قابل استفاده هستند)، <code class="inline">mcpServers</code> و <code class="inline">commandExecutionPolicy</code> با مقادیر <code class="inline">off</code>، <code class="inline">auto</code>، <code class="inline">eager</code> یا <code class="inline">sandbox</code> (پیش‌فرض). تا زمانی که به کارگرها اعتماد کامل پیدا نکرده‌اید، آن‌ها را روی <code class="inline">sandbox</code> نگه دارید.</p>
+      <p>سایر فیلدهای کاربردی که خوب است بشناسید: <code class="inline">mainAgent</code> و <code class="inline">subagent</code> (جایی که قابل استفاده هستند)، <code class="inline">mcpServers</code> و <code class="inline">commandExecutionPolicy</code> با مقادیر <code class="inline">off</code>، <code class="inline">auto</code>، <code class="inline">eager</code> یا <code class="inline">sandbox</code> (پیش‌فرض). تا زمانی که به workers اعتماد کامل پیدا نکرده‌اید، آن‌ها را روی <code class="inline">sandbox</code> نگه دارید.</p>
 
       <figure>
         <img src="images/img_08.jpg" alt="بخش Customizations و Agents در نوار کناری" />
@@ -1125,7 +1125,7 @@ Only post "[accepted]" when all three hold. Otherwise post "[rejected]" with a n
         <figcaption>نمای تخته مشترک (Board) در اجرای /swarm</figcaption>
       </figure>
 
-      <p>هماهنگ‌کننده حدود یک دقیقه مخزن کد را بررسی می‌کند، کارگرهای نام‌گذاری‌شده را می‌سازد و برای هر کدام یک شرح وظیفه عمومی روی تخته مشترک می‌گذارد. کارگرهایی که منتظر هستند هیچ توکنی مصرف نمی‌کنند. شما فقط یک تخته مشترک را نگاه می‌کنید، نه دوازده تبِ چت جداگانه را.</p>
+      <p>هماهنگ‌کننده حدود یک دقیقه مخزن کد را بررسی می‌کند، workers نام‌گذاری‌شده را می‌سازد و برای هر کدام یک شرح وظیفه عمومی روی تخته مشترک می‌گذارد. workers که منتظر هستند هیچ توکنی مصرف نمی‌کنند. شما فقط یک تخته مشترک را نگاه می‌کنید، نه دوازده تبِ چت جداگانه را.</p>
 
       <div class="tweet-card">
         <div class="tweet-header">
@@ -1156,7 +1156,7 @@ Have a verifier cross-check every reported file path and line number,
 then post one ranked summary on the board.</pre>
       </div>
       <div class="prompt-translation">
-        <strong>ترجمه پرامپت:</strong> سه بخش از سایت را با کارگرهای مجزای فقط‌خواندنی بررسی کن: (۱) لینک‌های داخلی خراب، (۲) فایل‌های تصویری بیش‌ازحد بزرگ یا بلااستفاده، (۳) بزرگ‌ترین گلوگاه‌های زمان بیلد. یک Verifier بگذار که تک‌تک مسیرها و شماره خط‌های گزارش‌شده را کنترل متقابل کند و در نهایت یک خلاصه رتبه‌بندی‌شده روی تخته بگذارد.
+        <strong>ترجمه پرامپت:</strong> سه بخش از سایت را با workers مجزای فقط‌خواندنی بررسی کن: (۱) لینک‌های داخلی خراب، (۲) فایل‌های تصویری بیش‌ازحد بزرگ یا بلااستفاده، (۳) بزرگ‌ترین گلوگاه‌های زمان بیلد. یک Verifier بگذار که تک‌تک مسیرها و شماره خط‌های گزارش‌شده را کنترل متقابل کند و در نهایت یک خلاصه رتبه‌بندی‌شده روی تخته بگذارد.
       </div>
 
       <p>سه بخش پروژه خودتان را جایگزین کنید. همین ساختار را حفظ کنید: مسیرهای شماره‌گذاری‌شده، حالت فقط‌خواندنی، بررسی مسیرها و شماره خط‌ها توسط Verifier و یک خلاصه رتبه‌بندی‌شده.</p>
@@ -1168,7 +1168,7 @@ then post one ranked summary on the board.</pre>
 
       <h3>در آن اجرا دقیقاً چه اتفاقی افتاد؟</h3>
       <p>پنج عضو ساخته شدند: <code class="inline">@links-auditor</code>، <code class="inline">@images-auditor</code>، <code class="inline">@build-auditor</code>، <code class="inline">@verifier</code> و <code class="inline">@monitor</code>؛ همگی روی مدل <code class="inline">gemini-4-hydrogen</code>.</p>
-      <p>کارگرها گزارش‌های خود را فرستادند. سپس Verifier دو ادعای اشتباه را در گزارش شماره ۷ پرچم‌گذاری کرد. کارگر بررسی لینک‌ها ۹ دقیقه و ۴۲ ثانیه بعد گزارش اصلاح‌شده را فرستاد، Verifier آن را امضا و تایید کرد و هماهنگ‌کننده در پست شماره ۱۴ یک خلاصه رتبه‌بندی‌شده ۱۰ موردی منتشر کرد.</p>
+      <p>workers گزارش‌های خود را فرستادند. سپس Verifier دو ادعای اشتباه را در گزارش شماره ۷ پرچم‌گذاری کرد. بخش بررسی لینک‌ها ۹ دقیقه و ۴۲ ثانیه بعد گزارش اصلاح‌شده را فرستاد، Verifier آن را امضا و تایید کرد و هماهنگ‌کننده در پست شماره ۱۴ یک خلاصه رتبه‌بندی‌شده ۱۰ موردی منتشر کرد.</p>
 
       <figure>
         <img src="images/img_12.jpg" alt="بررسی و رد ادعاهای نادرست توسط Verifier" />
@@ -1207,8 +1207,8 @@ and the webhook sender in pkg/webhooks. Run the verifier on a different model
 than the workers, and have it check for race conditions and run go test -race ./...</pre>
       </div>
 
-      <p>آن خط دوم خیلی مهم است. به طور پیش‌فرض، کارگرها روی همان مدلی اجرا می‌شوند که گفتگوی شما روی آن است.</p>
-      <p>درخواست اینکه Verifier روی یک مدل متفاوت اجرا شود، یک نظر دوم به شما می‌دهد که نقاط کور مشابه کارگرها را ندارد.</p>
+      <p>آن خط دوم خیلی مهم است. به طور پیش‌فرض، workers روی همان مدلی اجرا می‌شوند که گفتگوی شما روی آن است.</p>
+      <p>درخواست اینکه Verifier روی یک مدل متفاوت اجرا شود، یک نظر دوم به شما می‌دهد که نقاط کور مشابه workers را ندارد.</p>
 
       <h2 id="step-5">۰۵. ترکیب مدل‌های آزمایشگاه‌های مختلف در T3 Code</h2>
       <p>بهترین چیدمان‌هایی که برای نئون دیدم، برای همه چیز از نئون استفاده نمی‌کنند. آن‌ها صندلی‌هایی را به نئون می‌دهند که در آن‌ها برنده است و بقیه کارها را از طریق اشتراک‌های خودشان به مدل‌های آزمایشگاه‌های دیگر می‌سپارند.</p>
@@ -1382,7 +1382,7 @@ gemini-api music "Warm ambient music for a product walkthrough" --out ./assets/<
         <figcaption>ساختار گراف جریان کار در ADK 2.0</figcaption>
       </figure>
 
-      <p>نقش مدل‌ها ثابت می‌ماند: نئون برنامه‌ریزی و تایید می‌کند، کارگرهای هیدروژن به صورت موازی پخش می‌شوند و یک یال شرطی (Conditional Edge) کارهای ردشده را به عقب برمی‌گرداند.</p>
+      <p>نقش مدل‌ها ثابت می‌ماند: نئون برنامه‌ریزی و تایید می‌کند، workers هیدروژن به صورت موازی پخش می‌شوند و یک یال شرطی (Conditional Edge) کارهای ردشده را به عقب برمی‌گرداند.</p>
 
       <p><strong>کوچک‌ترین دست‌به‌دست کردن کاربردی: Interactions API</strong></p>
       <p>مستقیم از راهنمای توسعه‌دهندگان نئون در گوگل: نئون برنامه را می‌ریزد، سپس هیدروژن از طریق <code class="inline">previous_interaction_id</code> همان رشته گفتگو را ادامه می‌دهد، بنابراین نیازی به ارسال دوباره کل برنامه نیست:</p>
@@ -1454,7 +1454,7 @@ root_agent = Workflow(
       </div>
 
       <p>درون یک Workflow، هر گره <code class="inline">Agent</code> به صورت پیش‌فرض روی <code class="inline">mode="single_turn"</code> قرار دارد، یعنی گفتگوی قبلی را نمی‌بیند.</p>
-      <p>این دقیقاً همانی است که برای کارگرها می‌خواهید: یک شرح وظیفه تمیز، بدون کانتکست اضافی و به‌جامانده. اگر ترجیح می‌دهید از داخل ADK مستقیماً یک ایجنت واقعی Antigravity را هدایت کنید، کلاس <code class="inline">AntigravityAgent</code> در <code class="inline">google.adk.labs.antigravity</code> وجود دارد.</p>
+      <p>این دقیقاً همانی است که برای workers می‌خواهید: یک شرح وظیفه تمیز، بدون کانتکست اضافی و به‌جامانده. اگر ترجیح می‌دهید از داخل ADK مستقیماً یک ایجنت واقعی Antigravity را هدایت کنید، کلاس <code class="inline">AntigravityAgent</code> در <code class="inline">google.adk.labs.antigravity</code> وجود دارد.</p>
 
       <h2 id="step-8">۰۸. تبدیل آن به یک استودیوی موشن دیزاین</h2>
       <p>پربازدیدترین دموهای نئون در این هفته اپلیکیشن‌ها نبودند، بلکه <strong>ویدیوها</strong> بودند. و هر کدام از دموهای خوب، در واقع کد بود: یک فایل HTML تکی با Canvas، Three.js یا WebGL که فریم‌به‌فریم رندر شده بود.</p>
@@ -1538,7 +1538,7 @@ Verifier on a different model: duration 20.0s ±0.2s, every cut lands on a beat 
 brand colors only from brief.md, audio peak below -1 dBFS. Reject with the scene number, not "make it better".</pre>
       </div>
       <div class="prompt-translation">
-        <strong>شرح کار کارگرها در این پرامپت:</strong> (۱) <code class="inline">@film</code> تک‌فایل <code class="inline">film.html</code> را با تابع <code class="inline">window.seek(t)</code> برای رندر قطعی فریم‌ها می‌سازد؛ (۲) <code class="inline">@copy</code> ۴ خط نریشن حداکثر ۹ کلمه‌ای هماهنگ با ضرب‌آهنگ می‌نویسد؛ (۳) <code class="inline">@sound</code> صدا و موسیقی پس‌زمینه را با <code class="inline">gemini-api</code> تولید می‌کند؛ (۴) <code class="inline">@render</code> با Playwright فریم‌ها را با سرعت ۶۰ فریم‌برثانیه می‌گیرد و با <code class="inline">ffmpeg</code> به همراه صدا و موسیقی در <code class="inline">out.mp4</code> ترکیب می‌کند. و Verifier با مدل متفاوت چک می‌کند مدت دقیقاً ۲۰ ثانیه (±۰.۲ ثانیه) باشد، همه کات‌ها روی ضرب‌آهنگ باشند، فقط از رنگ‌های برند استفاده شده باشد، اوج صدا زیر <code class="inline">-1 dBFS</code> باشد و اگر ایرادی بود شماره صحنه را برای رد کردن اعلام کند، نه جملات کلی مثل «بهترش کن».
+        <strong>شرح کار workers در این پرامپت:</strong> (۱) <code class="inline">@film</code> تک‌فایل <code class="inline">film.html</code> را با تابع <code class="inline">window.seek(t)</code> برای رندر قطعی فریم‌ها می‌سازد؛ (۲) <code class="inline">@copy</code> ۴ خط نریشن حداکثر ۹ کلمه‌ای هماهنگ با ضرب‌آهنگ می‌نویسد؛ (۳) <code class="inline">@sound</code> صدا و موسیقی پس‌زمینه را با <code class="inline">gemini-api</code> تولید می‌کند؛ (۴) <code class="inline">@render</code> با Playwright فریم‌ها را با سرعت ۶۰ فریم‌برثانیه می‌گیرد و با <code class="inline">ffmpeg</code> به همراه صدا و موسیقی در <code class="inline">out.mp4</code> ترکیب می‌کند. و Verifier با مدل متفاوت چک می‌کند مدت دقیقاً ۲۰ ثانیه (±۰.۲ ثانیه) باشد، همه کات‌ها روی ضرب‌آهنگ باشند، فقط از رنگ‌های برند استفاده شده باشد، اوج صدا زیر <code class="inline">-1 dBFS</code> باشد و اگر ایرادی بود شماره صحنه را برای رد کردن اعلام کند، نه جملات کلی مثل «بهترش کن».
       </div>
 
       <h2 id="prompts">بسته ۹ پرامپت آماده (Prompt pack)</h2>
@@ -1566,7 +1566,7 @@ with owned paths, forbidden paths and a done condition for each.</pre>
 Every finding needs a repo-relative path and 1-based line number.
 Have a verifier on a different model cross-check every path and line, then post one ranked summary.</pre>
         </div>
-        <div class="prompt-translation"><strong>معنی:</strong> بررسی چند بخش مجزا از مخزن با کارگرهای فقط‌خواندنی که هر یافته باید مسیر نسبی و شماره خط دقیق داشته باشد و توسط Verifier با مدل متفاوت کنترل و در نهایت رتبه‌بندی شود.</div>
+        <div class="prompt-translation"><strong>معنی:</strong> بررسی چند بخش مجزا از مخزن با workers فقط‌خواندنی که هر یافته باید مسیر نسبی و شماره خط دقیق داشته باشد و توسط Verifier با مدل متفاوت کنترل و در نهایت رتبه‌بندی شود.</div>
       </div>
 
       <div class="prompt-card">
@@ -1594,7 +1594,7 @@ naming the file and line. Never write "looks good".</pre>
       </div>
 
       <div class="prompt-card">
-        <div class="prompt-title">۵ · شرح وظیفه کارگر (Worker brief)</div>
+        <div class="prompt-title">۵ · شرح وظیفه workers (Worker brief)</div>
         <div class="code-wrap">
           <div class="code-head"><span>Prompt 5</span><button class="copy-btn" type="button" onclick="copyCode(this)">کپی</button></div>
 <pre>You are @&lt;name&gt;. You own: &lt;paths&gt;. You must not touch: &lt;paths&gt;.
@@ -1657,7 +1657,7 @@ Max 15 lines. No adjectives.</pre>
       <ul>
         <li><strong>اشتراکی (اپ Antigravity، agy، T3 Code):</strong> اشتراک Google AI Pro ماهانه <strong>۱۹.۹۹ دلار</strong> است. پلن ثابت، توکن‌های تفکر (Thinking tokens) را در خود جذب می‌کند؛ به همین خاطر سطح <code class="inline">xhigh</code> آنجا رایگان به نظر می‌رسد. اما رایگان نیست: یک Swarm بین <strong>۴ تا ۵ برابر</strong> یک ایجنت تکی سهمیه مصرف می‌کند و ممکن است وسط کار سهمیه‌تان تمام شود.</li>
         <li><strong>Gemini 4 Neon (در API):</strong> ورودی <strong>۳.۰۰ دلار</strong>، خروجی <strong>۱۵.۰۰ دلار</strong> به ازای هر ۱ میلیون توکن، و ورودی کش‌شده (Cached) <strong>۰.۱۵ دلار</strong> (۹۵٪ تخفیف). کش خودکار (Implicit caching) روی پرامپت‌های ۴٬۰۹۶ توکن به بالا فعال می‌شود؛ پس <code class="inline">AGENTS.md</code> و شرح وظایف‌ها را در بالای پرامپت و ثابت نگه دارید.</li>
-        <li><strong>Gemini 4 Hydrogen (در API):</strong> ورودی <strong>۱.۵۰ دلار</strong>، خروجی <strong>۷.۵۰ دلار</strong>، کش‌شده <strong>۰.۰۷۵ دلار</strong>. مناسب برای کارگرها.</li>
+        <li><strong>Gemini 4 Hydrogen (در API):</strong> ورودی <strong>۱.۵۰ دلار</strong>، خروجی <strong>۷.۵۰ دلار</strong>، کش‌شده <strong>۰.۰۷۵ دلار</strong>. مناسب برای workers.</li>
         <li><strong>Gemini 4 Carbon (در API):</strong> قیمت معرفی <strong>۲ دلار / ۱۰ دلار</strong> تا ۳۰ نوامبر، و سپس <strong>۴ دلار / ۲۰ دلار</strong> از ۱ دسامبر. اگر این ماه روی Carbon نمونه‌سازی کرده‌اید، هفته آینده صورتحسابتان را دوباره چک کنید.</li>
       </ul>
 
