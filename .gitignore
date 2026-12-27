@@ -1,2 +1,6 @@
 *.pdf
 *.docx
+drafts/
+__pycache__/
+*.pyc
+

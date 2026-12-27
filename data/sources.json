@@ -1,0 +1,79 @@
+{
+  "discovery_rules": {
+    "max_age_days": 30,
+    "min_bookmarks_recommended": 500,
+    "prefer_x_articles": true
+  },
+  "categories": {
+    "personal-dev": {
+      "label_fa": "توسعه فردی",
+      "theme": "warm",
+      "default_badge": "توسعه فردی و ذهنیت"
+    },
+    "ai": {
+      "label_fa": "هوش مصنوعی",
+      "theme": "tech",
+      "default_badge": "هوش مصنوعی و ایجنت‌ها"
+    }
+  },
+  "x_sources": {
+    "personal-dev": {
+      "accounts": [
+        { "handle": "@thedankoe", "name": "DAN KOE", "priority": "high", "has_articles_tab": true },
+        { "handle": "@SahilBloom", "name": "Sahil Bloom", "priority": "high", "has_articles_tab": true },
+        { "handle": "@george__mack", "name": "George Mack", "priority": "high", "has_articles_tab": true },
+        { "handle": "@naval", "name": "Naval", "priority": "high", "has_articles_tab": false },
+        { "handle": "@dickiebush", "name": "Dickie Bush", "priority": "medium", "has_articles_tab": true },
+        { "handle": "@waitbutwhy", "name": "Tim Urban", "priority": "medium", "has_articles_tab": false },
+        { "handle": "@JamesClear", "name": "James Clear", "priority": "medium", "has_articles_tab": false },
+        { "handle": "@ShaneAParrish", "name": "Shane Parrish", "priority": "medium", "has_articles_tab": false },
+        { "handle": "@alexhormozi", "name": "Alex Hormozi", "priority": "medium", "has_articles_tab": true },
+        { "handle": "@chriswillx", "name": "Chris Williamson", "priority": "medium", "has_articles_tab": false }
+      ],
+      "search_queries": [
+        {
+          "label": "Viral X Articles - Personal Dev & Life Reset",
+          "query": "(life OR habits OR focus OR mindset OR \"high agency\" OR psychology OR 20s OR reinvent) min_faves:2000 lang:en",
+          "url": "https://x.com/search?q=(life%20OR%20habits%20OR%20focus%20OR%20mindset%20OR%20%22high%20agency%22%20OR%20psychology%20OR%2020s%20OR%20reinvent)%20min_faves%3A2000%20lang%3Aen&src=typed_query&f=top"
+        },
+        {
+          "label": "Viral X Long-Form Essays - Self Improvement",
+          "query": "(\"How to\" OR \"playbook\" OR \"guide\" OR \"lessons\" OR \"read this\") (discipline OR career OR identity OR focus OR burnout OR solo) min_faves:1500 lang:en",
+          "url": "https://x.com/search?q=(%22How%20to%22%20OR%20%22playbook%22%20OR%20%22guide%22%20OR%20%22lessons%22%20OR%20%22read%20this%22)%20(discipline%20OR%20career%20OR%20identity%20OR%20focus%20OR%20burnout%20OR%20solo)%20min_faves%3A1500%20lang%3Aen&src=typed_query&f=top"
+        }
+      ]
+    },
+    "ai": {
+      "accounts": [
+        { "handle": "@karpathy", "name": "Andrej Karpathy", "priority": "high", "has_articles_tab": true },
+        { "handle": "@0xMovez", "name": "Movez", "priority": "high", "has_articles_tab": true },
+        { "handle": "@emollick", "name": "Ethan Mollick", "priority": "high", "has_articles_tab": true },
+        { "handle": "@bcherny", "name": "Boris Cherny", "priority": "high", "has_articles_tab": true },
+        { "handle": "@swyx", "name": "swyx", "priority": "high", "has_articles_tab": true },
+        { "handle": "@gregisenberg", "name": "Greg Isenberg", "priority": "medium", "has_articles_tab": true },
+        { "handle": "@simonw", "name": "Simon Willison", "priority": "medium", "has_articles_tab": false },
+        { "handle": "@mattshumer_", "name": "Matt Shumer", "priority": "medium", "has_articles_tab": true },
+        { "handle": "@levelsio", "name": "Pieter Levels", "priority": "medium", "has_articles_tab": false },
+        { "handle": "@svpino", "name": "Santiago", "priority": "medium", "has_articles_tab": true }
+      ],
+      "search_queries": [
+        {
+          "label": "Viral X Articles - AI Agents & Workflows",
+          "query": "(\"AI agent\" OR \"AI agents\" OR \"Claude Code\" OR \"Gemini\" OR \"agentic\" OR \"swarm\" OR \"MCP\") (guide OR playbook OR steps OR workflow OR system) min_faves:1000 lang:en",
+          "url": "https://x.com/search?q=(%22AI%20agent%22%20OR%20%22AI%20agents%22%20OR%20%22Claude%20Code%22%20OR%20%22Gemini%22%20OR%20%22agentic%22%20OR%20%22swarm%22%20OR%20%22MCP%22)%20(guide%20OR%20playbook%20OR%20steps%20OR%20workflow%20OR%20system)%20min_faves%3A1000%20lang%3Aen&src=typed_query&f=top"
+        },
+        {
+          "label": "Viral X Long-Form - AI Prompts & Building",
+          "query": "(LLM OR \"prompt\" OR \"coding agent\" OR \"Antigravity\" OR \"OpenAI\" OR \"Anthropic\") (\"complete guide\" OR \"how to build\" OR \"full guide\" OR \"article\") min_faves:1000 lang:en",
+          "url": "https://x.com/search?q=(LLM%20OR%20%22prompt%22%20OR%20%22coding%20agent%22%20OR%20%22Antigravity%22%20OR%20%22OpenAI%22%20OR%20%22Anthropic%22)%20(%22complete%20guide%22%20OR%20%22how%20to%20build%22%20OR%20%22full%20guide%22%20OR%20%22article%22)%20min_faves%3A1000%20lang%3Aen&src=typed_query&f=top"
+        }
+      ]
+    }
+  },
+  "hook_patterns": [
+    "how to", "guide", "playbook", "framework", "system", "rules", "lessons",
+    "why ", "stop ", "fix your", "in 1 day", "steps", "years", "mental model",
+    "agent", "workflow", "prompt", "high agency", "read this", "complete guide",
+    "full guide", "blueprint", "masterclass", "field guide"
+  ]
+}

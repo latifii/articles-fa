@@ -1,0 +1,79 @@
+{
+  "site": {
+    "base_url": "https://latifii.github.io/articles-fa",
+    "repo_url": "https://github.com/latifii/articles-fa",
+    "ga_id": "G-MXQZVQ2L5Z",
+    "title": "منتخبی از مقالات خوب X (توییتر) | ترجمه فارسی",
+    "description": "منتخبی از بهترین مقالات بلند و وایرال درباره توسعه فردی و هوش مصنوعی با ترجمه دقیق و روان فارسی، ساختار خوانا و تصاویر کامل."
+  },
+  "articles": [
+    {
+      "slug": "reset-your-life-in-2027",
+      "title": "چگونه در ۲۰۲۷ زندگی‌تان را از آشفتگی نجات دهید و از نو بسازید",
+      "original_title": "How to unfuck your life in 2027",
+      "category": "personal-dev",
+      "badge": "تغییر عادت و بازطراحی زندگی",
+      "author": "Pascio",
+      "author_handle": "@IAmPascio",
+      "source_url": "https://x.com/IAmPascio/status/2134341479715713151",
+      "read_time": "۱۸ دقیقه مطالعه",
+      "date_fa": "۱۹ دسامبر ۲۰۲۶",
+      "date_iso": "2026-12-27",
+      "summary": "چرا آدم‌ها به نارضایتیِ راحت عادت می‌کنند، چگونه ۱۰ عادت پنهان سوختِ تغییر را می‌سوزانند، و نقشه عملی یک‌هفته‌ای برای بازطراحی زندگی در ۲۰۲۷.",
+      "image_count": 10,
+      "cover_image": "./reset-your-life-in-2027/images/img_01.jpg",
+      "theme": "warm"
+    },
+    {
+      "slug": "lost-in-your-20s",
+      "title": "من ۳۰ ساله‌ام. اگر در دهه ۲۰ زندگی‌تان احساس سردرگمی می‌کنید، این را بخوانید",
+      "original_title": "I'm 30. If you feel lost in your 20s, read this",
+      "category": "personal-dev",
+      "badge": "تغییر مسیر و هویت",
+      "author": "DAN KOE",
+      "author_handle": "@thedankoe",
+      "source_url": "https://x.com/thedankoe/status/2132159151375876178",
+      "read_time": "۱۵ دقیقه مطالعه",
+      "date_fa": "۱۳ دسامبر ۲۰۲۶",
+      "date_iso": "2026-12-14",
+      "summary": "چرا دیگر هیچ شغل تضمین‌شده و مهارت قطعی وجود ندارد و چگونه با یادگیری پروژه‌محور، حالت جریان (Flow) و ساخت کسب‌وکار یک‌نفره از سردرگمی رها شوید.",
+      "image_count": 6,
+      "cover_image": "./lost-in-your-20s/images/img_01.jpg",
+      "theme": "warm"
+    },
+    {
+      "slug": "gemini-4-neon",
+      "title": "جمنای ۴ نئون: ساخت یک تیم ایجنت هوش مصنوعی در ۸ قدم",
+      "original_title": "Gemini 4 Neon: Build an AI Agent Team in 8 Steps",
+      "category": "ai",
+      "badge": "هوش مصنوعی و ایجنت‌ها",
+      "author": "Movez (@0xMovez)",
+      "author_handle": "@0xMovez",
+      "source_url": "https://x.com/0xMovez",
+      "read_time": "۱۳ دقیقه مطالعه",
+      "date_fa": "۲۵ نوامبر ۲۰۲۶",
+      "date_iso": "2026-12-07",
+      "summary": "راهنمای کامل Orchestrator و /swarm، ساختار پوشه .agents/، ترکیب مدل‌ها در T3 Code، ابزارهای gemini-api و ADK 2.0 همراه با ۹ پرامپت آماده.",
+      "image_count": 26,
+      "cover_image": "./gemini-4-neon/images/img_01.jpg",
+      "theme": "tech"
+    },
+    {
+      "slug": "fix-your-life-in-1-day",
+      "title": "چگونه تمام زندگی‌تان را در ۱ روز اصلاح کنید",
+      "original_title": "How to fix your entire life in 1 day",
+      "category": "personal-dev",
+      "badge": "تغییر رفتار و روان‌شناسی",
+      "author": "DAN KOE",
+      "author_handle": "@thedankoe",
+      "source_url": "https://x.com/thedankoe",
+      "read_time": "۲۳ دقیقه مطالعه",
+      "date_fa": "۱۲ ژانویه ۲۰۲۶",
+      "date_iso": "2026-12-07",
+      "summary": "۷ ایده عمیق درباره تغییر هویت، مراحل رشد ذهن، سایبرنتیک و پروتکل عملی یک‌روزه (صبح، طول روز و شب) برای بازطراحی زندگی.",
+      "image_count": 3,
+      "cover_image": "./fix-your-life-in-1-day/images/img_01.jpg",
+      "theme": "warm"
+    }
+  ]
+}

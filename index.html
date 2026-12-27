@@ -11,17 +11,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منتخبی از مقالات خوب X (توییتر) | ترجمه فارسی</title>
-  <meta name="description" content="منتخبی از بهترین مقالات بلند X (توییتر) با ترجمه دقیق و روان فارسی، ساختار خوانا و تصاویر کامل." />
+  <meta name="description" content="منتخبی از بهترین مقالات بلند و وایرال درباره توسعه فردی و هوش مصنوعی با ترجمه دقیق و روان فارسی، ساختار خوانا و تصاویر کامل." />
   <link rel="canonical" href="https://latifii.github.io/articles-fa/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="منتخبی از مقالات خوب X (توییتر) | ترجمه فارسی" />
-  <meta property="og:description" content="مجموعه‌ای از بهترین مقاله‌های بلند X (توییتر) با ترجمه دقیق و روان فارسی، ساختار خوانا و تصاویر کامل." />
+  <meta property="og:description" content="منتخبی از بهترین مقالات بلند و وایرال درباره توسعه فردی و هوش مصنوعی با ترجمه دقیق و روان فارسی، ساختار خوانا و تصاویر کامل." />
   <meta property="og:url" content="https://latifii.github.io/articles-fa/" />
-  <meta property="og:image" content="https://latifii.github.io/articles-fa/fix-your-life-in-1-day/images/img_01.jpg" />
+  <meta property="og:image" content="https://latifii.github.io/articles-fa/reset-your-life-in-2027/images/img_01.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="منتخبی از مقالات خوب X (توییتر) | ترجمه فارسی" />
-  <meta name="twitter:description" content="مجموعه‌ای از بهترین مقاله‌های بلند X (توییتر) با ترجمه دقیق و روان فارسی." />
-  <meta name="twitter:image" content="https://latifii.github.io/articles-fa/fix-your-life-in-1-day/images/img_01.jpg" />
+  <meta name="twitter:description" content="منتخبی از بهترین مقالات بلند و وایرال درباره توسعه فردی و هوش مصنوعی با ترجمه دقیق و روان فارسی، ساختار خوانا و تصاویر کامل." />
+  <meta name="twitter:image" content="https://latifii.github.io/articles-fa/reset-your-life-in-2027/images/img_01.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -37,6 +37,8 @@
       --accent-soft: #fef3c7;
       --badge-bg: #f5efe6;
       --badge-text: #92400e;
+      --badge-ai-bg: #eef2ff;
+      --badge-ai-text: #254edb;
       --star: #eab308;
       --shadow: 0 10px 30px rgba(24, 24, 27, 0.06);
       --shadow-hover: 0 16px 38px rgba(24, 24, 27, 0.11);
@@ -53,6 +55,8 @@
       --accent-soft: #2a2114;
       --badge-bg: #292218;
       --badge-text: #fbbf24;
+      --badge-ai-bg: #1c2a46;
+      --badge-ai-text: #8bb8ff;
       --star: #facc15;
       --shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
       --shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.55);
@@ -192,7 +196,7 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 32px 34px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
@@ -259,25 +263,66 @@
       border-color: var(--accent);
     }
 
-    .section-head {
+    .filter-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 18px;
       padding: 0 4px;
     }
 
-    .section-head h2 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 800;
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .filter-count {
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--text) 10%, transparent);
+    }
+
+    .filter-btn.active .filter-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
     }
 
     .count-pill {
       font-size: 12.5px;
       font-weight: 700;
-      padding: 2px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -302,6 +347,10 @@
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
+    .card.hidden {
+      display: none;
+    }
+
     .card:hover {
       transform: translateY(-3px);
       border-color: var(--accent);
@@ -313,6 +362,15 @@
       background: var(--surface-soft);
       overflow: hidden;
       min-height: 200px;
+    }
+
+    .card-thumb-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--text-muted);
+      font-size: 15px;
     }
 
     .card-thumb img {
@@ -351,6 +409,11 @@
       color: var(--badge-text);
       font-weight: 700;
       font-size: 12px;
+    }
+
+    .badge-ai {
+      background: var(--badge-ai-bg);
+      color: var(--badge-ai-text);
     }
 
     .card h3 {
@@ -456,8 +519,8 @@
     <section class="hero">
       <div class="hero-text">
         <div class="hero-tag">منتخبی از مقالات خوب X (توییتر)</div>
-        <h1>مقالات برگزیده با ترجمه روان فارسی</h1>
-        <p>اینجا مجموعه‌ای از بهترین مقاله‌های بلند X (توییتر) را با ترجمه دقیق و روان، ساختار خوانا و تصاویر کامل برای مطالعه راحت جمع‌آوری می‌کنیم.</p>
+        <h1>مقالات برگزیده X در توسعه فردی و هوش مصنوعی</h1>
+        <p>مجموعه‌ای از بهترین مقاله‌های بلند و وایرال X (توییتر) درباره توسعه فردی، ذهنیت و هوش مصنوعی با ترجمه دقیق و روان فارسی، ساختار خوانا و تصاویر کامل.</p>
       </div>
       <div class="hero-cta">
         <a class="star-cta" href="https://github.com/latifii/articles-fa" target="_blank" rel="noopener">
@@ -465,14 +528,59 @@
           <span>اگر مفید بود در گیت‌هاب Star بدهید</span>
         </a>
       </div>
-      <a class="card" href="./lost-in-your-20s/">
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-pills" role="tablist" aria-label="فیلتر موضوعی مقالات">
+        <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">
+          <span>همه مقالات</span>
+          <span class="filter-count">۴</span>
+        </button>
+        <button class="filter-btn" type="button" data-filter="personal-dev" role="tab" aria-selected="false">
+          <span>توسعه فردی</span>
+          <span class="filter-count">۳</span>
+        </button>
+        <button class="filter-btn" type="button" data-filter="ai" role="tab" aria-selected="false">
+          <span>هوش مصنوعی</span>
+          <span class="filter-count">۱</span>
+        </button>
+      </div>
+      <span class="count-pill" id="visibleCount">۴ مقاله</span>
+    </div>
+
+    <section class="cards" id="articlesGrid">
+      <a class="card" href="./reset-your-life-in-2027/" data-category="personal-dev">
         <div class="card-thumb">
-          <img src="./lost-in-your-20s/images/img_01.jpg" alt="من ۳۰ ساله‌ام. اگر در دهه ۲۰ زندگی‌تان احساس سردرگمی می‌کنید، این را بخوانید" />
+          <img src="./reset-your-life-in-2027/images/img_01.jpg" alt="چگونه در ۲۰۲۷ زندگی‌تان را از آشفتگی نجات دهید و از نو بسازید" loading="lazy" />
         </div>
         <div class="card-body">
           <div>
             <div class="card-meta">
-              <span class="badge">تغییر مسیر و هویت</span>
+              <span class="badge badge-pd">تغییر عادت و بازطراحی زندگی</span>
+              <span>نویسنده: Pascio</span>
+              <span>· ۱۸ دقیقه مطالعه</span>
+            </div>
+            <h3>چگونه در ۲۰۲۷ زندگی‌تان را از آشفتگی نجات دهید و از نو بسازید</h3>
+            <p>چرا آدم‌ها به نارضایتیِ راحت عادت می‌کنند، چگونه ۱۰ عادت پنهان سوختِ تغییر را می‌سوزانند، و نقشه عملی یک‌هفته‌ای برای بازطراحی زندگی در ۲۰۲۷.</p>
+          </div>
+          <div class="card-footer">
+            <span style="color: var(--text-muted);">۱۹ دسامبر ۲۰۲۶ · شامل ۱۰ تصویر</span>
+            <span class="read-more">
+              <span>مطالعه مقاله</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="./lost-in-your-20s/" data-category="personal-dev">
+        <div class="card-thumb">
+          <img src="./lost-in-your-20s/images/img_01.jpg" alt="من ۳۰ ساله‌ام. اگر در دهه ۲۰ زندگی‌تان احساس سردرگمی می‌کنید، این را بخوانید" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge-pd">تغییر مسیر و هویت</span>
               <span>نویسنده: DAN KOE</span>
               <span>· ۱۵ دقیقه مطالعه</span>
             </div>
@@ -488,46 +596,15 @@
           </div>
         </div>
       </a>
-    </section>
 
-    <div class="section-head">
-      <h2>فهرست مقالات منتشرشده</h2>
-      <span class="count-pill">۳ مقاله</span>
-    </div>
-
-    <section class="cards">
-      <a class="card" href="./fix-your-life-in-1-day/">
+      <a class="card" href="./gemini-4-neon/" data-category="ai">
         <div class="card-thumb">
-          <img src="./fix-your-life-in-1-day/images/img_01.jpg" alt="چگونه تمام زندگی‌تان را در ۱ روز اصلاح کنید" />
+          <img src="./gemini-4-neon/images/img_01.jpg" alt="جمنای ۴ نئون: ساخت یک تیم ایجنت هوش مصنوعی در ۸ قدم" loading="lazy" />
         </div>
         <div class="card-body">
           <div>
             <div class="card-meta">
-              <span class="badge">تغییر رفتار و روان‌شناسی</span>
-              <span>نویسنده: DAN KOE</span>
-              <span>· ۲۳ دقیقه مطالعه</span>
-            </div>
-            <h3>چگونه تمام زندگی‌تان را در ۱ روز اصلاح کنید</h3>
-            <p>۷ ایده عمیق درباره تغییر هویت، مراحل رشد ذهن، سایبرنتیک و پروتکل عملی یک‌روزه (صبح، طول روز و شب) برای بازطراحی زندگی.</p>
-          </div>
-          <div class="card-footer">
-            <span style="color: var(--text-muted);">۱۲ ژانویه ۲۰۲۶ · شامل ۳ تصویر</span>
-            <span class="read-more">
-              <span>مطالعه مقاله</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-            </span>
-          </div>
-        </div>
-      </a>
-
-      <a class="card" href="./gemini-4-neon/">
-        <div class="card-thumb">
-          <img src="./gemini-4-neon/images/img_01.jpg" alt="جمنای ۴ نئون: ساخت یک تیم ایجنت هوش مصنوعی در ۸ قدم" />
-        </div>
-        <div class="card-body">
-          <div>
-            <div class="card-meta">
-              <span class="badge">هوش مصنوعی و ایجنت‌ها</span>
+              <span class="badge badge-ai">هوش مصنوعی و ایجنت‌ها</span>
               <span>نویسنده: Movez (@0xMovez)</span>
               <span>· ۱۳ دقیقه مطالعه</span>
             </div>
@@ -543,22 +620,23 @@
           </div>
         </div>
       </a>
-      <a class="card" href="./lost-in-your-20s/">
+
+      <a class="card" href="./fix-your-life-in-1-day/" data-category="personal-dev">
         <div class="card-thumb">
-          <img src="./lost-in-your-20s/images/img_01.jpg" alt="من ۳۰ ساله‌ام. اگر در دهه ۲۰ زندگی‌تان احساس سردرگمی می‌کنید، این را بخوانید" />
+          <img src="./fix-your-life-in-1-day/images/img_01.jpg" alt="چگونه تمام زندگی‌تان را در ۱ روز اصلاح کنید" loading="lazy" />
         </div>
         <div class="card-body">
           <div>
             <div class="card-meta">
-              <span class="badge">تغییر مسیر و هویت</span>
+              <span class="badge badge-pd">تغییر رفتار و روان‌شناسی</span>
               <span>نویسنده: DAN KOE</span>
-              <span>· ۱۵ دقیقه مطالعه</span>
+              <span>· ۲۳ دقیقه مطالعه</span>
             </div>
-            <h3>من ۳۰ ساله‌ام. اگر در دهه ۲۰ زندگی‌تان احساس سردرگمی می‌کنید، این را بخوانید</h3>
-            <p>چرا دیگر هیچ شغل تضمین‌شده و مهارت قطعی وجود ندارد و چگونه با یادگیری پروژه‌محور، حالت جریان (Flow) و ساخت کسب‌وکار یک‌نفره از سردرگمی رها شوید.</p>
+            <h3>چگونه تمام زندگی‌تان را در ۱ روز اصلاح کنید</h3>
+            <p>۷ ایده عمیق درباره تغییر هویت، مراحل رشد ذهن، سایبرنتیک و پروتکل عملی یک‌روزه (صبح، طول روز و شب) برای بازطراحی زندگی.</p>
           </div>
           <div class="card-footer">
-            <span style="color: var(--text-muted);">۱۳ دسامبر ۲۰۲۶ · شامل ۶ تصویر</span>
+            <span style="color: var(--text-muted);">۱۲ ژانویه ۲۰۲۶ · شامل ۳ تصویر</span>
             <span class="read-more">
               <span>مطالعه مقاله</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
@@ -590,6 +668,38 @@
         localStorage.setItem('articles_fa_theme', 'dark');
       }
     });
+
+    // Category filter tabs
+    const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    const toFa = (n) => String(n).replace(/\d/g, (d) => faDigits[Number(d)]);
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#articlesGrid .card');
+    const visibleCountEl = document.getElementById('visibleCount');
+
+    function applyFilter(cat) {
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = cat === 'all' || card.dataset.category === cat;
+        card.classList.toggle('hidden', !match);
+        if (match) shown += 1;
+      });
+      filterBtns.forEach((btn) => {
+        const active = btn.dataset.filter === cat;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      visibleCountEl.textContent = toFa(shown) + ' مقاله';
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    // Support URL hash like #ai or #personal-dev
+    const hashCat = location.hash.replace('#', '');
+    if (hashCat === 'ai' || hashCat === 'personal-dev') {
+      applyFilter(hashCat);
+    }
   </script>
 </body>
 </html>
